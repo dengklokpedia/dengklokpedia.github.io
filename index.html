@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dengklokpedia — Pasar Digital UMKM, Kuliner, Elektronik &amp; Jasa Rengasdengklok</title>
+<style>
+  :root{
+    --primary:#047857;--primary-light:#10b981;--primary-soft:#ecfdf5;
+    --gold:#f59e0b;--navy:#0f172a;--bg:#f5f5f5;--text:#1e293b;--muted:#64748b;--border:#e2e8f0;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',system-ui,-apple-system,sans-serif}
+  body{background:var(--bg);color:var(--text);padding-bottom:76px}
+
+  /* HEADER ALA SHOPEE */
+  .top-header{position:sticky;top:0;z-index:90;background:linear-gradient(180deg,#064e3b 0%,#047857 100%);color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.14)}
+  .sub-nav{max-width:1180px;margin:0 auto;padding:6px 18px;display:flex;justify-content:space-between;align-items:center;font-size:.76rem;border-bottom:1px solid rgba(255,255,255,.14);flex-wrap:wrap;gap:8px}
+  .sub-nav a,.sub-nav button{color:#fde68a;background:none;border:none;font-size:.76rem;font-weight:700;cursor:pointer;text-decoration:none}
+  .sub-nav button:hover,.sub-nav a:hover{text-decoration:underline}
+  .main-bar{max-width:1180px;margin:0 auto;padding:12px 18px 14px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+  .brand-wrap{background:#fff;padding:6px 14px;border-radius:12px;display:flex;align-items:center;box-shadow:0 2px 8px rgba(0,0,0,.1)}
+  .brand-wrap img{height:58px;object-fit:contain;display:block}
+  .search-area{flex:1;min-width:250px}
+  .search-form{display:flex;background:#fff;padding:4px;border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+  .search-form input{flex:1;border:none;padding:9px 14px;font-size:.92rem;outline:none;color:var(--navy)}
+  .search-form button{background:var(--primary);color:#fff;border:none;padding:0 22px;border-radius:7px;font-weight:800;cursor:pointer}
+  .hot-keywords{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px;font-size:.73rem;color:#d1fae5}
+  .hot-keywords span{cursor:pointer}
+  .hot-keywords span:hover{text-decoration:underline;color:#fde68a}
+  .cart-trigger{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.28);color:#fff;padding:11px 16px;border-radius:11px;font-weight:800;font-size:.88rem;cursor:pointer;display:flex;align-items:center;gap:7px}
+  .cart-num{background:#f59e0b;color:#0f172a;padding:2px 8px;border-radius:99px;font-size:.75rem;font-weight:900}
+
+  /* BANNER PROMO & HERO GRID */
+  .top-promo-banner{max-width:1180px;margin:14px auto 0;padding:0 18px}
+  .top-promo-banner img{width:100%;height:auto;object-fit:contain;border-radius:14px;box-shadow:0 6px 20px rgba(4,120,87,.14);display:block}
+  .hero-section{background:#fff;border-bottom:1px solid var(--border);padding:16px 18px 22px;margin-top:12px}
+  .hero-grid{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1.85fr 1fr;gap:12px}
+  .banner-main{background:linear-gradient(135deg,#0f172a 0%,#065f46 55%,#059669 100%);border-radius:14px;padding:24px;color:#fff;display:flex;flex-direction:column;justify-content:space-between;min-height:230px}
+  .banner-tag{display:inline-block;background:#f59e0b;color:#0f172a;font-size:.72rem;font-weight:900;padding:4px 11px;border-radius:6px;align-self:flex-start;margin-bottom:8px}
+  .banner-main h1{font-size:1.62rem;font-weight:900;line-height:1.25;margin-bottom:8px}
+  .banner-main p{font-size:.86rem;color:#d1fae5;margin-bottom:14px;max-width:540px}
+  .banner-pills{display:flex;gap:8px;flex-wrap:wrap;font-size:.74rem;font-weight:700}
+  .banner-pills span{background:rgba(255,255,255,.14);padding:5px 10px;border-radius:6px}
+  .banner-side{display:grid;grid-template-rows:1fr 1fr;gap:10px}
+  .side-img-card{border-radius:12px;overflow:hidden;box-shadow:0 4px 12px rgba(0,0,0,.1);cursor:pointer;display:block;background:#0f172a}
+  .side-img-card img{width:100%;height:100%;object-fit:cover;display:block;transition:.2s}
+  .side-img-card:hover img{transform:scale(1.02)}
+
+  /* 10 IKON KATEGORI & PRODUK */
+  .cat-strip{max-width:1180px;margin:16px auto 0;display:grid;grid-template-columns:repeat(10,1fr);gap:8px;text-align:center}
+  .cat-item{cursor:pointer;padding:8px 4px;border-radius:10px;transition:.15s;border:1.5px solid transparent}
+  .cat-item:hover,.cat-item.active{background:#ecfdf5;border-color:#10b981}
+  .cat-icon{width:46px;height:46px;margin:0 auto 6px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.35rem;box-shadow:0 4px 10px rgba(0,0,0,.07)}
+  .cat-label{font-size:.73rem;font-weight:700;color:var(--navy);line-height:1.25}
+  .main-wrap{max-width:1180px;margin:18px auto;padding:0 18px}
+  .bar-desa{background:#fff;padding:12px 16px;border-radius:10px;border:1px solid var(--border);margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+  .bar-desa h2{font-size:1.05rem;font-weight:900;color:var(--primary)}
+  .sel-desa{padding:8px 12px;border-radius:8px;border:1.5px solid #cbd5e1;font-size:.82rem;font-weight:700;color:var(--navy)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+  .p-card{background:#fff;border:1px solid var(--border);border-radius:10px;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;transition:.2s}
+  .p-card:hover{transform:translateY(-3px);border-color:var(--primary);box-shadow:0 8px 20px rgba(0,0,0,.08)}
+  .p-thumb{height:148px;padding:10px;display:flex;flex-direction:column;justify-content:space-between;color:#fff}
+  .tag-mall{align-self:flex-start;background:#dc2626;color:#fff;font-size:.65rem;font-weight:900;padding:2px 7px;border-radius:4px}
+  .tag-desa{background:rgba(15,23,42,.78);color:#fde68a;font-size:.68rem;font-weight:700;padding:3px 8px;border-radius:5px;align-self:flex-start}
+  .p-body{padding:11px}
+  .p-title{font-size:.9rem;font-weight:700;color:var(--navy);line-height:1.35;margin-bottom:4px}
+  .p-store{font-size:.73rem;color:var(--muted);margin-bottom:8px;font-weight:600}
+  .p-price{font-size:1.08rem;font-weight:900;color:#ea580c}
+  .p-foot{padding:0 11px 11px;display:grid;grid-template-columns:1fr auto;gap:6px}
+  .btn-beli{background:var(--primary);color:#fff;border:none;padding:8px;border-radius:6px;font-weight:800;font-size:.78rem;cursor:pointer}
+  .btn-toko{background:#fff7ed;color:#ea580c;border:1px solid #fdba74;padding:8px 9px;border-radius:6px;font-weight:800;font-size:.75rem;text-decoration:none}
+
+  /* MODAL */
+  .modal{display:none;position:fixed;inset:0;z-index:120;background:rgba(15,23,42,.65);align-items:center;justify-content:center;padding:16px}
+  .modal.open{display:flex}
+  .modal-box{background:#fff;border-radius:14px;max-width:520px;width:100%;max-height:90vh;overflow-y:auto;padding:20px;box-shadow:0 20px 45px rgba(0,0,0,.25)}
+  .modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--border)}
+  .close-btn{background:#f1f5f9;border:none;width:30px;height:30px;border-radius:7px;font-weight:900;cursor:pointer}
+  .inp{width:100%;padding:8px 10px;border:1.5px solid #cbd5e1;border-radius:8px;font-size:.86rem;margin-top:4px;margin-bottom:10px}
+  @media(max-width:860px){.hero-grid{grid-template-columns:1fr}.cat-strip{grid-template-columns:repeat(5,1fr)}.brand-wrap img{height:46px}}
+</style>
+</head>
+<body>
+
+<header class="top-header">
+  <div class="sub-nav">
+    <div>
+      <button onclick="bukaModal('modalDaftar')">&#127981; Seller Centre (Buka Lapak Gratis)</button> &nbsp;|&nbsp;
+      <button onclick="bukaAdmin()">&#9881;&#65039; Admin / Edit Foto &amp; Produk</button> &nbsp;|&nbsp;<button onclick="bunyiDengklokpedia()">&#128276; Tes Suara Jingle</button> &nbsp;|&nbsp;
+
+      <span>&#127470;&#127465; Marketplace Lokal Rengasdengklok</span>
+    </div>
+    <div>&#9989; Terverifikasi Lokasi Nyata &bull; Harga 100% Asli Toko/Warung</div>
+  </div>
+  <div class="main-bar">
+    <a href="#" class="brand-wrap">
+      <img src="logo-dengklokpedia.png" alt="Logo Dengklokpedia">
+    </a>
+    <div class="search-area">
+      <div class="search-form">
+        <input id="inCari" oninput="renderProduk()" placeholder="Cari di Dengklokpedia: Nasi Goreng Seafood, Bontot Kalijaya, Smart TV, Motor, Laundry...">
+        <button onclick="renderProduk()">&#128269; Cari</button>
+      </div>
+      <div class="hot-keywords">
+        <span onclick="cariCepat('Nasi Goreng')">Nasi Goreng BossQu</span>
+        <span onclick="cariCepat('Bontot')">Bontot Kalijaya</span>
+        <span onclick="cariCepat('Serabi')">Serabi Hijau</span>
+        <span onclick="cariCepat('Smart TV')">Smart TV LED</span>
+        <span onclick="cariCepat('Motor')">Motor Matic</span>
+        <span onclick="cariCepat('Laundry')">Laundry Kiloan</span>
+        <span onclick="cariCepat('Servis')">Servis HP</span>
+      </div>
+    </div>
+    <button class="cart-trigger" onclick="bukaModal('modalCart')">
+      &#128722; Keranjang <span id="cartBadge" class="cart-num">0</span>
+    </button>
+  </div>
+</header>
+
+<section class="hero-section">
+  <div class="hero-grid">
+        <div style="border-radius:14px;overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,.08);background:#fff;display:flex;align-items:center">
+      <img src="banner-dengklokpedia.png" alt="Grand Launching Dengklokpedia" style="width:100%;height:100%;object-fit:contain;display:block">
+    </div>
+
+    <div class="banner-side">
+      <a href="kedai-bosque.html" target="_blank" class="side-img-card" title="Buka Menu QR Kafe & Resto Kedai BossQu">
+        <img src="banner-side-1.png" alt="Kedai BossQu Tamsis - Chef Karna">
+      </a>
+      <div onclick="bukaModal('modalDaftar')" class="side-img-card" title="Daftar 30 Pelapak Pertama Gratis">
+        <img src="banner-side-2.png" alt="30 Pelapak Pertama Gratis">
+      </div>
+    </div>
+  </div>
+
+  <!-- 10 IKON KATEGORI ALA SHOPEE -->
+  <div class="cat-strip">
+    <div class="cat-item active" onclick="setKat('SEMUA',this)"><div class="cat-icon" style="background:#d1fae5">&#127775;</div><div class="cat-label">Semua Produk</div></div>
+    <div class="cat-item" onclick="setKat('KULINER',this)"><div class="cat-icon" style="background:#ffedd5">&#127869;&#65039;</div><div class="cat-label">Kuliner &amp; Kafe</div></div>
+    <div class="cat-item" onclick="setKat('OLEHOLEH',this)"><div class="cat-icon" style="background:#fef3c7">&#127873;</div><div class="cat-label">Khas Dengklok</div></div>
+    <div class="cat-item" onclick="setKat('ELEKTRONIK',this)"><div class="cat-icon" style="background:#dbeafe">&#128241;</div><div class="cat-label">Elektronik &amp; HP</div></div>
+    <div class="cat-item" onclick="setKat('OTOMOTIF',this)"><div class="cat-icon" style="background:#fee2e2">&#127949;&#65039;</div><div class="cat-label">Motor &amp; Otomotif</div></div>
+    <div class="cat-item" onclick="setKat('RITEL',this)"><div class="cat-icon" style="background:#fef9c3">&#128715;&#65039;</div><div class="cat-label">Perabot Rumah</div></div>
+    <div class="cat-item" onclick="setKat('SEMBAKO',this)"><div class="cat-icon" style="background:#dcfce7">&#128722;</div><div class="cat-label">Sembako &amp; Ritel</div></div>
+    <div class="cat-item" onclick="setKat('FASHION',this)"><div class="cat-icon" style="background:#fce7f3">&#128085;</div><div class="cat-label">Fashion &amp; Gaya</div></div>
+    <div class="cat-item" onclick="setKat('JASA',this)"><div class="cat-icon" style="background:#e0f2fe">&#129530;</div><div class="cat-label">Laundry &amp; Servis</div></div>
+    <div class="cat-item" onclick="setKat('DIGITAL',this)"><div class="cat-icon" style="background:#e0e7ff">&#128187;</div><div class="cat-label">Kasir &amp; Digital</div></div>
+  </div>
+</section>
+
+<main class="main-wrap">
+  <div class="bar-desa">
+    <h2>&#128293; REKOMENDASI HARI INI DI RENGASDENGKLOK</h2>
+        <select id="selDesa" class="sel-desa" onchange="renderProduk()">
+      <option value="SEMUA">&#128205; Semua Wilayah (9 Desa Rdk &amp; Sekitar)</option>
+      <option value="Rengasdengklok Selatan">1. Desa Rengasdengklok Selatan (Tamsis)</option>
+      <option value="Rengasdengklok Utara">2. Desa Rengasdengklok Utara</option>
+      <option value="Amansari">3. Desa Amansari (Jl. Proklamasi)</option>
+      <option value="Kertasari">4. Desa Kertasari</option>
+      <option value="Karyasari">5. Desa Karyasari</option>
+      <option value="Kalangsari">6. Desa Kalangsari</option>
+      <option value="Kalangsuria">7. Desa Kalangsuria</option>
+      <option value="Dukuhkarya">8. Desa Dukuhkarya</option>
+      <option value="Dewisari">9. Desa Dewisari</option>
+      <option value="Jayakerta / Kutawaluya / Sekitar">Kec. Jayakerta / Kutawaluya / Pedes / Batujaya</option>
+    </select>
+
+  </div>
+  <div class="grid" id="gridProduk"></div>
+</main>
+
+<!-- MODAL KERANJANG & CHECKOUT WA -->
+<div class="modal" id="modalCart">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3>&#128722; Keranjang Belanja Dengklokpedia</h3>
+      <button class="close-btn" onclick="tutupModal('modalCart')">&#10005;</button>
+    </div>
+    <div id="listCart" style="margin-bottom:12px;font-size:.86rem"></div>
+    <div style="background:#ecfdf5;border:1px solid #a7f3d0;padding:10px;border-radius:8px;margin-bottom:10px;font-size:.8rem">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+        <span>&#128225; <b>Radar Ongkir GPS</b> (dari Tugu Proklamasi):</span>
+        <button onclick="cekOngkirGPS()" style="background:#047857;color:#fff;border:none;padding:5px 10px;border-radius:6px;font-weight:700;cursor:pointer;font-size:.74rem">Hitung GPS</button>
+      </div>
+      <div id="infoGps" style="margin-top:4px;color:#065f46;font-weight:700">Ongkir estimasi: Rp 0 (Ambil di Toko / Belum dihitung)</div>
+    </div>
+    <label style="font-size:.8rem;font-weight:700">Nama Pemesan</label>
+    <input id="cNama" class="inp" placeholder="Nama lengkap Anda">
+    <label style="font-size:.8rem;font-weight:700">Alamat Lengkap / Patokan Desa</label>
+    <input id="cAlamat" class="inp" placeholder="Contoh: Perum Amansari Blok B / Dekat Pasar Proklamasi">
+    <label style="font-size:.8rem;font-weight:700">Metode Bayar</label>
+    <select id="cBayar" class="inp">
+      <option>COD (Bayar Tunai Saat Barang Sampai / Cek Unit)</option>
+      <option>Ambil Sendiri di Lapak / Showroom</option>
+      <option>Transfer / Scan QRIS Penjual</option>
+    </select>
+    <div style="display:flex;justify-content:space-between;font-size:1.05rem;font-weight:900;margin:8px 0 12px;color:#ea580c">
+      <span>Total Estimasi:</span>
+      <span id="cTotal">Rp 0</span>
+    </div>
+    <button onclick="checkoutWA()" style="width:100%;padding:12px;border:none;border-radius:8px;background:#047857;color:#fff;font-weight:900;font-size:.94rem;cursor:pointer">
+      &#128242; Checkout via WhatsApp Sekarang
+    </button>
+  </div>
+</div>
+
+<!-- MODAL DAFTAR PELAPAK BARU -->
+<div class="modal" id="modalDaftar">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3>&#127981; Seller Centre — Buka Lapak Gratis</h3>
+      <button class="close-btn" onclick="tutupModal('modalDaftar')">&#10005;</button>
+    </div>
+    <p style="font-size:.8rem;color:#475569;margin-bottom:10px">
+      Khusus <b>30 Pelapak UMKM Pertama</b> wilayah Rengasdengklok &amp; Karawang Utara: <b>GRATIS biaya pasang etalase &amp; 0% potongan komisi!</b>
+    </p>
+    <label style="font-size:.8rem;font-weight:700">Nama Usaha / Toko / Showroom / Jasa</label>
+    <input id="dUsaha" class="inp" placeholder="Contoh: Kedai Seblak Teh Rina / Showroom Motor Jaya">
+    <label style="font-size:.8rem;font-weight:700">Nama Pemilik &amp; Nomor WhatsApp Aktif</label>
+    <input id="dWa" class="inp" placeholder="Contoh: Rina - 0857xxxxxxxx">
+    <label style="font-size:.8rem;font-weight:700">Kategori Usaha</label>
+    <select id="dKat" class="inp">
+      <option>Kuliner, Kafe &amp; Minuman</option>
+      <option>Oleh-Oleh Khas Dengklok (Bontot, Serabi, Kerupuk)</option>
+      <option>Elektronik, HP, Laptop &amp; Perlengkapan Listrik</option>
+      <option>Sepeda Motor (Baru/Bekas), Bengkel &amp; Sparepart</option>
+      <option>Perabot Rumah Tangga &amp; Furnitur</option>
+      <option>Sembako, Minimarket &amp; Produk Ritel Harian</option>
+      <option>Fashion, Pakaian, Sepatu &amp; Aksesoris</option>
+      <option>Jasa Laundry, Servis &amp; Layanan Rumah Tangga</option>
+    </select>
+    <label style="font-size:.8rem;font-weight:700">Lokasi Desa / Patokan Jalan</label>
+    <input id="dLokasi" class="inp" placeholder="Contoh: Kalijaya dekat jembatan / Taman Siska">
+    <label style="font-size:.8rem;font-weight:700">Daftar 3–5 Produk / Menu / Unit Andalan &amp; Harganya</label>
+    <textarea id="dMenu" class="inp" rows="3" placeholder="Contoh: Nasi Goreng Rp 20.000, Lemari Plastik Rp 350.000..."></textarea>
+    <button onclick="kirimDaftarLapak()" style="width:100%;padding:12px;border:none;border-radius:8px;background:#f59e0b;color:#0f172a;font-weight:900;font-size:.92rem;cursor:pointer">
+      &#128640; Kirim Pendaftaran &amp; Foto Produk ke Admin WA
+    </button>
+  </div>
+</div>
+
+<!-- MODAL ADMIN KELOLA PRODUK & FOTO -->
+<div class="modal" id="modalAdmin">
+  <div class="modal-box" style="max-width:580px">
+    <div class="modal-head">
+      <h3>&#9881;&#65039; Panel Admin — Tambah &amp; Edit Foto Produk</h3>
+      <button class="close-btn" onclick="tutupModal('modalAdmin')">&#10005;</button>
+    </div>
+    <p style="font-size:.78rem;color:#475569;margin-bottom:10px">
+      Simpan file foto produk (misal: <b>nasgor.jpg</b>) di folder yang sama dengan <b>dengklokpedia.html</b>, lalu masukkan nama file fotonya di bawah ini.
+    </p>
+    <input type="hidden" id="aId">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+      <div><label style="font-size:.78rem;font-weight:700">Nama Produk / Jasa</label><input id="aNama" class="inp" placeholder="Contoh: Nasi Goreng Seafood"></div>
+      <div><label style="font-size:.78rem;font-weight:700">Nama Toko / Lapak</label><input id="aToko" class="inp" placeholder="Contoh: Kedai BossQu"></div>
+      <div><label style="font-size:.78rem;font-weight:700">Kategori</label>
+        <select id="aKat" class="inp">
+          <option value="KULINER">Kuliner &amp; Kafe</option><option value="OLEHOLEH">Khas Dengklok</option>
+          <option value="ELEKTRONIK">Elektronik &amp; HP</option><option value="OTOMOTIF">Motor &amp; Otomotif</option>
+          <option value="RITEL">Perabot Rumah</option><option value="SEMBAKO">Sembako &amp; Ritel</option>
+          <option value="FASHION">Fashion &amp; Gaya</option><option value="JASA">Laundry &amp; Servis</option>
+          <option value="DIGITAL">Kasir &amp; Digital</option>
+        </select>
+      </div>
+      <div><label style="font-size:.78rem;font-weight:700">Desa / Wilayah</label>
+                <select id="aDesa" class="inp">
+          <option value="Rengasdengklok Selatan">Rengasdengklok Selatan</option>
+          <option value="Rengasdengklok Utara">Rengasdengklok Utara</option>
+          <option value="Amansari">Amansari</option>
+          <option value="Kertasari">Kertasari</option>
+          <option value="Karyasari">Karyasari</option>
+          <option value="Kalangsari">Kalangsari</option>
+          <option value="Kalangsuria">Kalangsuria</option>
+          <option value="Dukuhkarya">Dukuhkarya</option>
+          <option value="Dewisari">Dewisari</option>
+          <option value="Jayakerta / Kutawaluya / Sekitar">Jayakerta / Kutawaluya / Sekitar</option>
+        </select>
+      </div>
+      <div><label style="font-size:.78rem;font-weight:700">Harga (Angka Saja)</label><input id="aHarga" type="number" class="inp" placeholder="25000"></div>
+      <div><label style="font-size:.78rem;font-weight:700">Nama File Foto (Opsional)</label><input id="aFoto" class="inp" placeholder="Contoh: nasgor.jpg"></div>
+    </div>
+    <div style="display:flex;gap:8px;margin-bottom:14px">
+      <button onclick="simpanProdukAdmin()" style="flex:1;padding:10px;border:none;border-radius:8px;background:#047857;color:#fff;font-weight:800;cursor:pointer">&#128190; Simpan / Update Produk</button>
+      <button onclick="eksporKodeProduk()" style="padding:10px 12px;border:1.5px solid #047857;border-radius:8px;background:#ecfdf5;color:#047857;font-weight:800;cursor:pointer">&#128203; Salin Data Permanen</button>
+    </div>
+    <div id="listAdminProduk" style="max-height:200px;overflow-y:auto;border-top:1px solid #e2e8f0;padding-top:8px;font-size:.8rem"></div>
+  </div>
+</div>
+
+<!-- NARASI INFORMASI & SEO ALA SHOPEE -->
+<section style="background:#fff;border-top:3px solid #047857;margin-top:36px;padding:34px 18px;color:#475569;font-size:.82rem;line-height:1.7">
+  <div style="max-width:1180px;margin:0 auto">
+    <h2 style="font-size:1.05rem;font-weight:800;color:#0f172a;margin-bottom:8px">Dengklokpedia — Pusat Jual Beli Online &amp; Jasa UMKM Rengasdengklok</h2>
+    <p style="margin-bottom:14px"><b>Dengklokpedia</b> adalah platform etalase digital lokal pertama di wilayah Rengasdengklok dan Karawang Utara yang menawarkan transaksi jual beli serta pemesanan jasa secara praktis, gratis tanpa potongan komisi, dan terpercaya langsung lewat ponsel. Bergabunglah bersama pelaku UMKM lokal dengan mendaftarkan produk jualan maupun jasa Anda, serta nikmati penawaran harga asli warung kapan saja.</p>
+    <h3 style="font-size:.95rem;font-weight:800;color:#0f172a;margin-bottom:6px">Belanja &amp; Pesan Jasa Lokal Terpercaya di 9 Desa Rengasdengklok</h3>
+
+    <p style="margin-bottom:14px">Temukan kebutuhan harian Anda di <b>Dengklokpedia</b> mulai dari kuliner Taman Siska (Tamsis) dan Jalan Raya Proklamasi, oleh-oleh khas Bontot Kalijaya dan Serabi Hijau, hingga produk elektronik, sepeda motor, perabot rumah tangga, sembako, fashion, serta laundry kiloan dan servis HP bergaransi di seluruh 9 desa Kecamatan Rengasdengklok (Rengasdengklok Selatan, Rengasdengklok Utara, Amansari, Kalijaya, Kertasari, Karyasari, Dukuhkarya, Dewisari, Kemiri) dan kecamatan sekitar.</p>
+    <h3 style="font-size:.95rem;font-weight:800;color:#0f172a;margin-bottom:6px">Mudah Jualan Online &amp; Dukungan Ekosistem Garuda NusaOps Digital</h3>
+    <p style="margin-bottom:0">Daftarkan usaha Anda melalui menu <b>Seller Centre (Buka Lapak Gratis)</b> tanpa biaya sewa lapak. Seluruh pengelolaan katalog dan verifikasi mitra didukung penuh oleh <b>Garuda NusaOps Digital</b> (Terdaftar Resmi OSS BKPM NIB: <b>0512260068393</b> &bull; Tersertifikasi Kompetensi Digital BPSDM Kemkomdigi RI).</p>
+  </div>
+</section>
+
+<footer style="background:#0f172a;color:#cbd5e1;text-align:center;padding:22px 16px;font-size:.8rem;margin-top:0">
+  <b style="color:#fde68a">DENGKLOKPEDIA</b> &bull; Pasar Digital UMKM, Kuliner, Elektronik, Otomotif &amp; Jasa Warga Rengasdengklok<br>
+  Dikelola oleh <b>Garuda NusaOps Digital</b> (NIB: 0512260068393 &bull; 6x Tersertifikasi Kemkomdigi RI) &bull; Admin WA: <b>0858-8891-5557</b>
+</footer>
+
+<script>
+const ADMIN_WA = '6285888915557';
+const PRODUK = [
+  {id:1, mall:'DengklokMall', nama:'Nasi Goreng Seafood Spesial Chef Karna', toko:'Kafe & Resto Kedai BossQu', desa:'Rengasdengklok Selatan', kat:'KULINER', harga:25000, wa:'6281383392599', link:'https://github.io', foto:'', warna:'linear-gradient(135deg,#78350f,#ea580c)'},
+  {id:2, mall:'DengklokMall', nama:'Udang & Cumi Saus Padang BossQu', toko:'Kafe & Resto Kedai BossQu', desa:'Rengasdengklok Selatan', kat:'KULINER', harga:30000, wa:'6281383392599', link:'https://github.io', foto:'', warna:'linear-gradient(135deg,#991b1b,#f59e0b)'},
+  {id:3, mall:'Terlaris', nama:'Seblak Ceker Mercon & Tulang Rangu Kuah Pedas', toko:'Kedai Seblak Teh Rina Tamsis', desa:'Rengasdengklok Selatan', kat:'KULINER', harga:15000, wa:ADMIN_WA, link:'', foto:'', warna:'linear-gradient(135deg,#991b1b,#ef4444)'},
+  {id:4, mall:'Terlaris', nama:'Ayam Geprek Sambal Matah + Es Teh Jumbo', toko:'Geprek Juara Proklamasi', desa:'Amansari', kat:'KULINER', harga:18000, wa:ADMIN_WA, link:'', foto:'', warna:'linear-gradient(135deg,#b45309,#f59e0b)'},
+  {id:5, mall:'Pilih Lokal', nama:'Bakso Urat Tetelan & Mie Ayam Ceker', toko:'Mie Ayam & Bakso Mas Budi', desa:'Kertasari', kat:'KULINER', harga:16000, wa:ADMIN_WA, link:'', foto:'', warna:'linear-gradient(135deg,#7c2d12,#ea580c)'},
+  {id:6, mall:'Khas Dengklok', nama:'Bontot Asli Kalijaya (Goreng / Mentah 1 Pack)', toko:'Sentra Bontot Khas Kalijaya', desa:'Kalangsari', kat:'OLEHOLEH', harga:15000, wa:ADMIN_WA, link:'', foto:'', warna:'linear-gradient(135deg,#065f46,#10b981)'},
+  {id:7, mall:'Khas Dengklok', nama:'Serabi Hijau Aroma Pandan Kuah Kinca (Isi 5)', toko:'Serabi Hijau Proklamasi', desa:'Amansari', kat:'OLEHOLEH', harga:15000, wa:ADMIN_WA, link:'', foto:'', warna:'linear-gradient(135deg,#15803d,#84cc16)'},
+  {id:8, mall:'Khas Dengklok', nama:'Kerupuk Udang & Kue Semprong Renyah Kalijaya', toko:'Oleh-Oleh Ibu Hj. Siti', desa:'Kalangsari', kat:'OLEHOLEH', harga:20000, wa:ADMIN_WA, link:'', foto:'', warna:'linear-gradient(135deg,#047857,#34d399)'},
+  {id:9, mall:'100% ORI', nama:'Smart TV LED 32 Inch Digital & Bracket Dinding', toko:'Sinar Jaya Elektronik Rdk', desa:'Amansari', kat:'ELEKTRONIK', harga:1850000, wa:ADMIN_WA, link:'', foto:'', warna:'linear-gradient(135deg,#1e293b,#2563eb)'},
+  {id:10, mall:'Garansi Resmi', nama:'HP Android RAM 8/128GB Baru & Tukar Tambah', toko:'Dengklok Cellular & Gadget', desa:'Rengasdengklok Selatan', kat:'ELEKTRONIK', harga:1699000, wa:ADMIN_WA, link:'', foto:'', warna:'linear-gradient(135deg,#0f172a,#3b82f6)'},
+  {id:11, mall:'Hemat Listrik', nama:'Kipas Angin Berdiri 16 Inch & Magic Com 1.8L', toko:'Toko Listrik & Elektronik Utara', desa:'Rengasdengklok Utara', kat:'ELEKTRONIK', harga:265000, wa:ADMIN_WA, link:'', foto:'', warna:'linear-gradient(135deg,#1d4ed8,#06b6d4)'},
+  {id:12, mall:'Unit Siap Pakai', nama:'Motor Matic Bekas Berkualitas Surat Lengkap', toko:'Showroom Motor Proklamasi', desa:'Amansari', kat:'OTOMOTIF', harga:11500000, wa:ADMIN_WA, link:'', foto:'', warna:'linear-gradient(135deg,#7f1d1d,#dc2626)'},
+  {id:13, mall:'Servis Rutin', nama:'Paket Ganti Oli Matic + Servis Ringan & Cek Rem', toko:'Bengkel Motor Jaya Dukuhkarya', desa:'Dukuhkarya', kat:'OTOMOTIF', harga:65000, wa:ADMIN_WA, link:'', foto:'', warna:'linear-gradient(135deg,#991b1b,#f97316)'},
+  {id:14, mall:'Gratis Antar', nama:'Lemari Plastik 4 Susun Kunci & Anti Rayap', toko:'Toko Perabot Keluarga Dengklok', desa:'Kertasari', kat:'RITEL', harga:375000, wa:ADMIN_WA, link:'', foto:'', warna:'linear-gradient(135deg,#713f12,#d97706)'},
+  {id:15, mall:'Pilih Lokal', nama:'Kasur Busa Tebal 15cm & Bantal Guling Set', toko:'Mebel & Kasur Dewisari', desa:'Dewisari', kat:'RITEL', harga:450000, wa:ADMIN_WA, link:'', foto:'', warna:'linear-gradient(135deg,#92400e,#f59e0b)'},
+  {id:16, mall:'Hemat Harian', nama:'Paket Sembako Beras Karawang 5kg + Minyak 2L', toko:'Agen Sembako Pasar Proklamasi', desa:'Amansari', kat:'SEMBAKO', harga:98000, wa:ADMIN_WA, link:'', foto:'', warna:'linear-gradient(135deg,#14532d,#22c55e)'},
+  {id:17, mall:'Stok Segar', nama:'Telur Ayam Negeri 1 Kg & Gula Pasir Kemasan', toko:'Warung Sembako Berkah Kemiri', desa:'Kalangsuria', kat:'SEMBAKO', harga:46000, wa:ADMIN_WA, link:'', foto:'', warna:'linear-gradient(135deg,#166534,#4ade80)'},
+  {id:18, mall:'Koleksi Baru', nama:'Gamis Syari & Hijab Voal Premium Kekinian', toko:'Butik Muslimah Tamsis', desa:'Rengasdengklok Selatan', kat:'FASHION', harga:115000, wa:ADMIN_WA, link:'', foto:'', warna:'linear-gradient(135deg,#881337,#f43f5e)'},
+  {id:19, mall:'Pilih Lokal', nama:'Kemeja Flanel Pria & Kaos Distro Cotton Combed', toko:'Dengklok Clothing Store', desa:'Karyasari', kat:'FASHION', harga:75000, wa:ADMIN_WA, link:'', foto:'', warna:'linear-gradient(135deg,#9d174d,#ec4899)'},
+  {id:20, mall:'Antar Jemput', nama:'Cuci Komplit Setrika Wangi Express (Per Kg)', toko:'Mitra Laundry Express Dengklok', desa:'Rengasdengklok Utara', kat:'JASA', harga:7000, wa:ADMIN_WA, link:'https://github.io', foto:'', warna:'linear-gradient(135deg,#1e3a8a,#0284c7)'},
+  {id:21, mall:'Bergaransi', nama:'Servis HP, Ganti LCD & Software Bisa Ditunggu', toko:'Mitra Konter & Servis Proklamasi', desa:'Amansari', kat:'JASA', harga:50000, wa:ADMIN_WA, link:'https://github.io', foto:'', warna:'linear-gradient(135deg,#0f172a,#059669)'},
+  {id:22, mall:'Panggilan', nama:'Cuci AC Rumah & Isi Freon Dingin Maksimal', toko:'Teknik Pendingin Karawang Utara', desa:'Jayakerta / Kutawaluya / Sekitar', kat:'JASA', harga:75000, wa:ADMIN_WA, link:'', foto:'', warna:'linear-gradient(135deg,#0369a1,#38bdf8)'},
+  {id:23, mall:'Official', nama:'Jasa Pembuatan Web Menu QR & Kasir UMKM', toko:'Mitra Digital UMKM Dengklok', desa:'Karyasari', kat:'DIGITAL', harga:150000, wa:ADMIN_WA, link:'https://github.io', foto:'', warna:'linear-gradient(135deg,#0f172a,#1d4ed8)'},
+  {id:24, mall:'Official', nama:'Cetak Kartu QR Meja & Spanduk Promosi Toko', toko:'Percetakan Cepat Proklamasi', desa:'Amansari', kat:'DIGITAL', harga:35000, wa:ADMIN_WA, link:'', foto:'', warna:'linear-gradient(135deg,#1e1b4b,#4f46e5)'}
+];
+
+const DB_KEY = 'dengklokpedia_produk_v1';
+const simpanDb = JSON.parse(localStorage.getItem(DB_KEY) || 'null');
+if(simpanDb && Array.isArray(simpanDb)){ PRODUK.length = 0; PRODUK.push(...simpanDb); }
+
+let katAktif = 'SEMUA', keranjang = [], ongkirGps = 0;
+
+function cariCepat(kata){ document.getElementById('inCari').value = kata; renderProduk(); }
+function setKat(k, el){
+  katAktif = k;
+  document.querySelectorAll('.cat-item').forEach(b=>b.classList.remove('active'));
+  el.classList.add('active');
+  renderProduk();
+}
+
+function renderProduk(){
+  const q = document.getElementById('inCari').value.toLowerCase();
+  const desa = document.getElementById('selDesa').value;
+  const hasil = PRODUK.filter(p =>
+    (katAktif==='SEMUA' || p.kat===katAktif) &&
+    (desa==='SEMUA' || p.desa===desa) &&
+    (p.nama.toLowerCase().includes(q) || p.toko.toLowerCase().includes(q))
+  );
+  const grid = document.getElementById('gridProduk');
+  if(!hasil.length){
+    grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:36px;background:#fff;border-radius:12px;color:#64748b">Belum ada produk di filter ini. Yuk daftarkan lapak Anda gratis!</div>';
+    return;
+  }
+  grid.innerHTML = hasil.map(p=>`
+    <div class="p-card">
+      <div>
+        <div class="p-thumb" style="background:${p.foto ? `linear-gradient(to top,rgba(15,23,42,.82),rgba(15,23,42,.15)),url('${p.foto}') center/cover` : p.warna}">
+          <span class="tag-mall">${p.mall}</span>
+          <span class="tag-desa">&#128205; ${p.desa}</span>
+        </div>
+        <div class="p-body">
+          <div class="p-title">${p.nama}</div>
+          <div class="p-store">&#127978; ${p.toko}</div>
+          <div class="p-price">Rp ${p.harga.toLocaleString('id-ID')}</div>
+        </div>
+      </div>
+      <div class="p-foot">
+        <button class="btn-beli" onclick="tambahCart(${p.id})">+ Keranjang</button>
+        ${p.link ? `<a href="${p.link}" target="_blank" class="btn-toko">Toko</a>` : ''}
+      </div>
+    </div>
+  `).join('');
+}
+renderProduk();
+
+const AUDIO_JINGLE = new Audio('jingle-dengklokpedia.mp3');
+function bunyiDengklokpedia(){
+  try{
+    AUDIO_JINGLE.currentTime = 0;
+    AUDIO_JINGLE.play().catch(()=>{});
+  }catch(e){}
+}
+
+function tambahCart(id){
+  const item = PRODUK.find(x=>x.id===id);
+  const ada = keranjang.find(x=>x.id===id);
+  if(ada) ada.qty++; else keranjang.push({...item, qty:1});
+  updateCartUI();
+  bunyiDengklokpedia();
+  alert('Berhasil masuk keranjang Dengklokpedia:\n' + item.nama);
+}
+
+ function ubahQty(id, d){
+  const idx = keranjang.findIndex(x=>x.id===id);
+  if(idx>-1){ keranjang[idx].qty += d; if(keranjang[idx].qty<=0) keranjang.splice(idx,1); updateCartUI(); }
+}
+
+function updateCartUI(){
+  document.getElementById('cartBadge').textContent = keranjang.reduce((s,x)=>s+x.qty,0);
+  const list = document.getElementById('listCart');
+  if(!keranjang.length){ list.innerHTML = 'Keranjang belanja masih kosong.'; document.getElementById('cTotal').textContent = 'Rp 0'; return; }
+  let sub = 0;
+  list.innerHTML = keranjang.map(x=>{
+    sub += x.harga * x.qty;
+    return `<div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid #f1f5f9">
+      <div><b>${x.nama}</b><br><small style="color:#047857">${x.toko} &bull; Rp ${x.harga.toLocaleString('id-ID')}</small></div>
+      <div style="display:flex;align-items:center;gap:6px">
+        <button onclick="ubahQty(${x.id},-1)" style="width:24px;height:24px;border:1px solid #cbd5e1;border-radius:5px;cursor:pointer">-</button>
+        <b>${x.qty}</b>
+        <button onclick="ubahQty(${x.id},1)" style="width:24px;height:24px;border:1px solid #cbd5e1;border-radius:5px;cursor:pointer">+</button>
+      </div>
+    </div>`;
+  }).join('');
+  document.getElementById('cTotal').textContent = 'Rp ' + (sub + ongkirGps).toLocaleString('id-ID');
+}
+updateCartUI();
+
+function cekOngkirGPS(){
+  if(!navigator.geolocation){ alert('Browser tidak mendukung GPS.'); return; }
+  document.getElementById('infoGps').textContent = 'Mendeteksi lokasi GPS Anda...';
+  navigator.geolocation.getCurrentPosition(pos=>{
+    const lat1=-6.166605, lon1=107.300202, lat2=pos.coords.latitude, lon2=pos.coords.longitude;
+    const R=6371, dLat=(lat2-lat1)*Math.PI/180, dLon=(lon2-lon1)*Math.PI/180;
+    const a=Math.sin(dLat/2)**2 + Math.cos(lat1*Math.PI/180)*Math.cos(lat2*Math.PI/180)*Math.sin(dLon/2)**2;
+    const km = R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+    ongkirGps = km <= 2 ? 5000 : Math.ceil(km) * 2500;
+    document.getElementById('infoGps').textContent = `Jarak: ${km.toFixed(1)} km • Ongkir: Rp ${ongkirGps.toLocaleString('id-ID')}`;
+    updateCartUI();
+  }, ()=>{ ongkirGps = 7000; document.getElementById('infoGps').textContent = 'Ongkir standar area Rengasdengklok: Rp 7.000'; updateCartUI(); });
+}
+
+function bukaWaUrl(no, teks){
+  const url = Array.of('https://api','whatsapp','com/send?phone=' + no + '&text=').join('.') + encodeURIComponent(teks);
+  window.open(url, '_blank');
+}
+function checkoutWA(){
+  if(!keranjang.length){ alert('Pilih produk terlebih dahulu!'); return; }
+  const nama = document.getElementById('cNama').value || '-';
+  const alamat = document.getElementById('cAlamat').value || '-';
+  const bayar = document.getElementById('cBayar').value;
+  const targetWa = keranjang.every(x=>x.wa===keranjang[0].wa) ? keranjang[0].wa : ADMIN_WA;
+  const rincian = keranjang.map(x=>`• ${x.nama} (${x.qty}x) = Rp ${(x.harga*x.qty).toLocaleString('id-ID')}`).join('\n');
+
+  bukaWaUrl(targetWa, `Halo DENGKLOKPEDIA, ada pesanan baru:\n\n${rincian}\n• Ongkir GPS: Rp ${ongkirGps.toLocaleString('id-ID')}\n• Total: ${document.getElementById('cTotal').textContent}\n\nPemesan: ${nama}\nAlamat: ${alamat}\nMetode Bayar: ${bayar}`);
+}
+function kirimDaftarLapak(){
+  const usaha = document.getElementById('dUsaha').value || '-', wa = document.getElementById('dWa').value || '-';
+  const kat = document.getElementById('dKat').value, lok = document.getElementById('dLokasi').value || '-', menu = document.getElementById('dMenu').value || '-';
+  bukaWaUrl(ADMIN_WA, `Halo Admin DENGKLOKPEDIA, saya mau daftar 30 Pelapak Pertama Gratis:\n• Nama Usaha: ${usaha}\n• Pemilik & WA: ${wa}\n• Kategori: ${kat}\n• Lokasi Desa: ${lok}\n• Produk & Harga:\n${menu}`);
+}
+function bukaAdmin(){
+  if(prompt('Masukkan PIN Admin Dengklokpedia (Default: 1945):') !== '1945'){ alert('PIN salah!'); return; }
+  renderAdminList(); bukaModal('modalAdmin');
+}
+function renderAdminList(){
+  document.getElementById('listAdminProduk').innerHTML = PRODUK.map(p=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid #f1f5f9"><div><b>${p.nama}</b> (${p.toko})<br><small style="color:#047857">Desa: ${p.desa} | Foto: ${p.foto || 'Belum ada'}</small></div><div style="display:flex;gap:4px"><button onclick="editProdukAdmin(${p.id})" style="padding:4px 8px;border:1px solid #cbd5e1;border-radius:5px;cursor:pointer">Edit</button><button onclick="hapusProdukAdmin(${p.id})" style="padding:4px 8px;border:none;background:#fee2e2;color:#b91c1c;border-radius:5px;cursor:pointer">Hapus</button></div></div>`).join('');
+}
+function editProdukAdmin(id){
+  const p = PRODUK.find(x=>x.id===id); if(!p) return;
+  document.getElementById('aId').value = p.id; document.getElementById('aNama').value = p.nama;
+  document.getElementById('aToko').value = p.toko; document.getElementById('aKat').value = p.kat;
+  document.getElementById('aDesa').value = p.desa; document.getElementById('aHarga').value = p.harga;
+  document.getElementById('aFoto').value = p.foto || '';
+}
+function simpanProdukAdmin(){
+  const id = parseInt(document.getElementById('aId').value,10);
+  const data = {
+    id: id || Date.now(), mall:'Pilih Lokal',
+    nama: document.getElementById('aNama').value || 'Produk Baru',
+    toko: document.getElementById('aToko').value || 'Mitra Dengklok',
+    kat: document.getElementById('aKat').value, desa: document.getElementById('aDesa').value,
+    harga: parseInt(document.getElementById('aHarga').value,10) || 10000,
+    wa: ADMIN_WA, link:'', foto: document.getElementById('aFoto').value.trim(),
+    warna: 'linear-gradient(135deg,#065f46,#10b981)'
+  };
+  const idx = PRODUK.findIndex(x=>x.id===id);
+  if(idx>-1) PRODUK[idx] = {...PRODUK[idx], ...data}; else PRODUK.unshift(data);
+  localStorage.setItem(DB_KEY, JSON.stringify(PRODUK));
+  document.getElementById('aId').value = '';
+  renderProduk(); renderAdminList(); alert('Produk & foto berhasil disimpan!');
+}
+function hapusProdukAdmin(id){
+  if(!confirm('Hapus produk ini?')) return;
+  const idx = PRODUK.findIndex(x=>x.id===id);
+  if(idx>-1){ PRODUK.splice(idx,1); localStorage.setItem(DB_KEY, JSON.stringify(PRODUK)); renderProduk(); renderAdminList(); }
+}
+function eksporKodeProduk(){
+  navigator.clipboard?.writeText('const PRODUK = ' + JSON.stringify(PRODUK, null, 2) + ';');
+  alert('Kode data produk lengkap berhasil disalin! Tempelkan ke const PRODUK di dengklokpedia.html sebelum upload ke GitHub.');
+}
+function bukaModal(id){ document.getElementById(id).classList.add('open'); }
+function tutupModal(id){ document.getElementById(id).classList.remove('open'); }
+</script>
+</body>
+</html>

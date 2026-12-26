@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Profil Toko Resmi — Dengklokpedia</title>
+<style>
+  :root{
+    --primary:#047857;--primary-soft:#ecfdf5;--gold:#f59e0b;
+    --navy:#0f172a;--bg:#f5f5f5;--text:#1e293b;--muted:#64748b;--border:#e2e8f0;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',system-ui,-apple-system,sans-serif}
+  body{background:var(--bg);color:var(--text);padding-bottom:76px}
+
+  /* TOP BAR */
+  .top-bar{background:linear-gradient(135deg,#064e3b,#047857);color:#fff;padding:10px 18px;position:sticky;top:0;z-index:90}
+  .top-in{max-width:1120px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  .btn-back{color:#fde68a;text-decoration:none;font-weight:800;font-size:.84rem}
+  .search-shop{display:flex;background:#fff;border-radius:8px;padding:3px;flex:1;max-width:420px}
+  .search-shop input{flex:1;border:none;padding:6px 10px;font-size:.84rem;outline:none}
+  .search-shop button{background:var(--primary);color:#fff;border:none;padding:0 14px;border-radius:6px;font-weight:800;cursor:pointer;font-size:.8rem}
+
+  /* SHOP HEADER ALA SHOPEE MALL */
+  .shop-hero{background:#fff;border-bottom:1px solid var(--border);padding:20px 18px}
+  .shop-grid{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:1.1fr 1.3fr;gap:20px;align-items:center}
+  .shop-card{background:linear-gradient(135deg,#0f172a 0%,#064e3b 100%);color:#fff;border-radius:14px;padding:18px;display:flex;align-items:center;gap:14px;box-shadow:0 6px 18px rgba(15,23,42,.15)}
+  .shop-avatar{width:72px;height:72px;border-radius:50%;background:var(--gold);color:var(--navy);font-size:1.7rem;font-weight:900;display:flex;align-items:center;justify-content:center;border:3px solid #fff;flex-shrink:0}
+  .shop-badge{display:inline-block;background:#dc2626;color:#fff;font-size:.66rem;font-weight:900;padding:2px 7px;border-radius:4px;margin-bottom:4px}
+  .shop-name{font-size:1.25rem;font-weight:900;line-height:1.25;margin-bottom:3px}
+  .shop-status{font-size:.75rem;color:#6ee7b7;margin-bottom:10px}
+  .shop-btns{display:flex;gap:8px;flex-wrap:wrap}
+  .btn-wa-shop{background:#16a34a;color:#fff;border:none;padding:7px 14px;border-radius:7px;font-size:.78rem;font-weight:800;cursor:pointer}
+  .btn-vip{background:var(--gold);color:var(--navy);text-decoration:none;padding:7px 12px;border-radius:7px;font-size:.78rem;font-weight:900;display:none}
+
+  .shop-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:.84rem;color:var(--muted)}
+  .stat-item b{color:var(--primary)}
+
+  /* VOUCHER TOKO ALA SHOPEE */
+  .wrap{max-width:1120px;margin:18px auto;padding:0 18px}
+  .voucher-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px}
+  .v-card{background:#fff;border:1.5px solid #fecaca;border-left:5px solid #dc2626;border-radius:10px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .v-title{font-weight:900;color:#dc2626;font-size:.95rem}
+  .v-sub{font-size:.73rem;color:var(--muted)}
+  .btn-claim{background:#dc2626;color:#fff;border:none;padding:6px 12px;border-radius:6px;font-size:.75rem;font-weight:800;cursor:pointer}
+  .btn-claim.claimed{background:#64748b}
+
+  /* GRID PRODUK TOKO */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+  .p-card{background:#fff;border:1px solid var(--border);border-radius:10px;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between}
+  .p-thumb{height:148px;padding:10px;display:flex;flex-direction:column;justify-content:space-between;color:#fff}
+  .tag-mall{align-self:flex-start;background:#dc2626;color:#fff;font-size:.65rem;font-weight:900;padding:2px 7px;border-radius:4px}
+  .tag-desa{background:rgba(15,23,42,.78);color:#fde68a;font-size:.68rem;font-weight:700;padding:3px 8px;border-radius:5px;align-self:flex-start}
+  .p-body{padding:11px}
+  .p-title{font-size:.9rem;font-weight:700;color:var(--navy);margin-bottom:6px}
+  .p-price{font-size:1.08rem;font-weight:900;color:#ea580c}
+  .btn-beli{width:100%;background:var(--primary);color:#fff;border:none;padding:9px;border-radius:6px;font-weight:800;font-size:.8rem;cursor:pointer}
+  @media(max-width:820px){.shop-grid,.voucher-row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div class="top-bar">
+  <div class="top-in">
+        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+      <a href="index.html" style="background:#fff;padding:5px 12px;border-radius:10px;display:flex;align-items:center;box-shadow:0 2px 6px rgba(0,0,0,.12)">
+        <img src="logo-dengklokpedia.png" alt="Logo Dengklokpedia" style="height:40px;object-fit:contain;display:block">
+      </a>
+      <a href="index.html" class="btn-back">&larr; Beranda</a>
+    </div>
+
+    <div class="search-shop">
+      <input id="inCariToko" oninput="renderProdukToko()" placeholder="Cari produk di dalam toko ini...">
+      <button onclick="renderProdukToko()">Cari</button>
+    </div>
+  </div>
+</div>
+
+<section class="shop-hero">
+  <div class="shop-grid">
+    <div class="shop-card">
+      <div class="shop-avatar" id="sAvatar">D</div>
+      <div>
+        <span class="shop-badge">MITRA TERVERIFIKASI LOKAL</span>
+        <h1 class="shop-name" id="sNama">Nama Toko</h1>
+        <div class="shop-status">&#9679; Aktif &bull; Siap Pesan Antar / Ambil di Tempat</div>
+        <div class="shop-btns">
+          <button class="btn-wa-shop" onclick="chatTokoWA()">&#128242; Chat Penjual via WA</button>
+          <a id="btnWebVip" href="#" target="_blank" class="btn-vip">&#127760; Buka Web Khusus Toko &rarr;</a>
+        </div>
+      </div>
+    </div>
+    <div class="shop-stats">
+      <div class="stat-item">&#128230; Produk Aktif: <b id="sJml">0</b></div>
+      <div class="stat-item">&#128205; Lokasi Desa: <b id="sDesa">Rengasdengklok</b></div>
+      <div class="stat-item">&#9889; Performa Chat: <b>99% Cepat</b></div>
+     <div class="stat-item">&#11088; Penilaian Warga: <b id="sRating">4.9 / 5.0</b> <button onclick="bukaModalRating()" style="margin-left:6px;background:#fef3c7;border:1px solid #f59e0b;color:#92400e;font-size:.72rem;font-weight:800;padding:2px 8px;border-radius:6px;cursor:pointer">+ Nilai</button></div>
+
+    </div>
+  </div>
+</section>
+
+<main class="wrap">
+  <div class="voucher-row">
+    <div class="v-card">
+      <div>
+        <div class="v-title">Potongan Ongkir Rp 3.000</div>
+        <div class="v-sub">Min. belanja Rp 30.000 khusus area Rengasdengklok</div>
+      </div>
+      <button class="btn-claim" onclick="klaimVoucher(this,'Potongan Ongkir Rp 3.000')">Klaim</button>
+    </div>
+    <div class="v-card">
+      <div>
+        <div class="v-title">Diskon Lokal Rp 5.000</div>
+        <div class="v-sub">Min. belanja Rp 75.000 langsung dari toko</div>
+      </div>
+      <button class="btn-claim" onclick="klaimVoucher(this,'Diskon Lokal Rp 5.000')">Klaim</button>
+    </div>
+    <div class="v-card">
+      <div>
+        <div class="v-title">Gratis Antar Jarak Dekat</div>
+        <div class="v-sub">Radius 0–1,5 km dari lokasi desa toko</div>
+      </div>
+      <button class="btn-claim" onclick="klaimVoucher(this,'Gratis Antar Jarak Dekat')">Klaim</button>
+    </div>
+  </div>
+
+  <h2 style="font-size:1.05rem;font-weight:900;color:#0f172a;margin-bottom:14px">&#127978; ETALASE PRODUK &amp; JASA TOKO INI</h2>
+  <div class="grid" id="gridToko"></div>
+</main>   <div style="background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:16px;margin-top:24px">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+      <h3 style="font-size:1rem;font-weight:900;color:#0f172a">&#11088; ULASAN &amp; PENILAIAN WARGA</h3>
+      <button onclick="bukaModalRating()" style="background:#047857;color:#fff;border:none;padding:7px 12px;border-radius:8px;font-size:.78rem;font-weight:800;cursor:pointer">+ Tulis Ulasan</button>
+    </div>
+    <div id="listUlasan" style="display:grid;gap:10px;font-size:.84rem"></div>
+  </div>
+
+  <div id="modalRating" style="display:none;position:fixed;inset:0;z-index:120;background:rgba(15,23,42,.65);align-items:center;justify-content:center;padding:16px">
+    <div style="background:#fff;border-radius:14px;max-width:420px;width:100%;padding:20px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+        <h3 style="font-weight:900">Beri Penilaian Toko</h3>
+        <button onclick="document.getElementById('modalRating').style.display='none'" style="border:none;background:#f1f5f9;width:28px;height:28px;border-radius:6px;font-weight:900;cursor:pointer">&#10005;</button>
+      </div>
+      <label style="font-size:.8rem;font-weight:700">Pilih Bintang</label>
+      <select id="rBintang" style="width:100%;padding:8px;border:1.5px solid #cbd5e1;border-radius:8px;margin:4px 0 10px;font-weight:700">
+        <option value="5">&#11088;&#11088;&#11088;&#11088;&#11088; (5 - Sangat Memuaskan)</option>
+        <option value="4">&#11088;&#11088;&#11088;&#11088; (4 - Bagus &amp; Ramah)</option>
+        <option value="3">&#11088;&#11088;&#11088; (3 - Cukup Baik)</option>
+        <option value="2">&#11088;&#11088; (2 - Kurang)</option>
+        <option value="1">&#11088; (1 - Mengecewakan)</option>
+      </select>
+      <label style="font-size:.8rem;font-weight:700">Nama Anda</label>
+      <input id="rNama" placeholder="Contoh: Teh Nisa - Amansari" style="width:100%;padding:8px;border:1.5px solid #cbd5e1;border-radius:8px;margin:4px 0 10px">
+      <label style="font-size:.8rem;font-weight:700">Ulasan Singkat</label>
+      <textarea id="rKomen" rows="2" placeholder="Ceritakan pengalaman belanja/order Anda..." style="width:100%;padding:8px;border:1.5px solid #cbd5e1;border-radius:8px;margin:4px 0 12px"></textarea>
+      <button onclick="simpanRating()" style="width:100%;padding:11px;border:none;border-radius:8px;background:#f59e0b;color:#0f172a;font-weight:900;cursor:pointer">Kirim Penilaian &amp; Ulasan</button>
+    </div>
+  </div>
+</main>
+
+
+<footer style="background:#0f172a;color:#cbd5e1;text-align:center;padding:20px 16px;font-size:.8rem;margin-top:32px">
+  Halaman Toko Resmi di Ekosistem <b style="color:#fde68a">DENGKLOKPEDIA</b> &bull; Pusat Bantuan WA: <b>0858-8891-5557</b>
+</footer>
+
+<script>
+const ADMIN_WA = '6285888915557';
+const DEFAULT_PRODUK = [
+  {id:1, mall:'DengklokMall', nama:'Nasi Goreng Seafood Spesial Chef Karna', toko:'Kafe & Resto Kedai BossQu', desa:'Rengasdengklok Selatan', kat:'KULINER', harga:25000, wa:'6285899335019', link:'https://github.io', foto:'', warna:'linear-gradient(135deg,#78350f,#ea580c)'},
+  {id:2, mall:'DengklokMall', nama:'Udang & Cumi Saus Padang BossQu', toko:'Kafe & Resto Kedai BossQu', desa:'Rengasdengklok Selatan', kat:'KULINER', harga:30000, wa:'6285899335019', link:'https://github.io', foto:'', warna:'linear-gradient(135deg,#991b1b,#f59e0b)'}
+];
+
+const simpanDb = JSON.parse(localStorage.getItem('dengklokpedia_produk_v1') || 'null');
+const SEMUA_PRODUK = (simpanDb && Array.isArray(simpanDb) && simpanDb.length) ? simpanDb : DEFAULT_PRODUK;
+
+const params = new URLSearchParams(window.location.search);
+const namaToko = params.get('toko') || SEMUA_PRODUK[0].toko;
+const produkToko = SEMUA_PRODUK.filter(p => p.toko.toLowerCase() === namaToko.toLowerCase());
+const infoUtama = produkToko[0] || {toko: namaToko, desa: 'Rengasdengklok', wa: ADMIN_WA, link: ''};
+
+document.title = infoUtama.toko + ' — Toko Resmi Dengklokpedia';
+document.getElementById('sNama').textContent = infoUtama.toko;
+document.getElementById('sAvatar').textContent = infoUtama.toko.charAt(0).toUpperCase();
+document.getElementById('sJml').textContent = produkToko.length + ' Produk';
+document.getElementById('sDesa').textContent = infoUtama.desa;
+
+const btnVip = document.getElementById('btnWebVip');
+btnVip.href = infoUtama.link || 'https://github.io';
+btnVip.textContent = infoUtama.link ? '🌐 Buka Web Khusus Toko →' : '🌐 Mau Punya Web Toko Sendiri? →';
+btnVip.style.display = 'inline-block';
+
+let voucherAktif = '';
+function klaimVoucher(btn, namaV){
+  voucherAktif = namaV;
+  btn.textContent = 'Diklaim ✓';
+  btn.classList.add('claimed');
+  alert('Voucher "' + namaV + '" berhasil diklaim dan akan otomatis tercantum saat pesan via WhatsApp!');
+}
+
+function renderProdukToko(){
+  const q = document.getElementById('inCariToko').value.toLowerCase();
+  const hasil = produkToko.filter(p => p.nama.toLowerCase().includes(q));
+  const grid = document.getElementById('gridToko');
+  if(!hasil.length){
+    grid.innerHTML = '<div style="grid-column:1/-1;background:#fff;padding:30px;text-align:center;border-radius:12px;color:#64748b">Produk tidak ditemukan di toko ini.</div>';
+    return;
+  }
+  grid.innerHTML = hasil.map(p=>`
+    <div class="p-card">
+      <div>
+        <div class="p-thumb" style="background:${p.foto ? `linear-gradient(to top,rgba(15,23,42,.82),rgba(15,23,42,.15)),url('${p.foto}') center/cover` : p.warna}">
+          <span class="tag-mall">${p.mall}</span>
+          <span class="tag-desa">&#128205; ${p.desa}</span>
+        </div>
+        <div class="p-body">
+          <div class="p-title">${p.nama}</div>
+          <div class="p-price">Rp ${p.harga.toLocaleString('id-ID')}</div>
+        </div>
+      </div>
+      <div style="padding:0 11px 11px">
+        <button class="btn-beli" onclick="pesanLangsung('${p.nama.replace(/'/g,"\\'")}',${p.harga})">&#128242; Pesan Sekarang via WA</button>
+      </div>
+    </div>
+  `).join('');
+}
+renderProdukToko();
+
+function bukaWaToko(teks){
+  const url = Array.of('https://api','whatsapp','com/send?phone=' + (infoUtama.wa || ADMIN_WA) + '&text=').join('.') + encodeURIComponent(teks);
+  window.open(url, '_blank');
+}
+function chatTokoWA(){
+  bukaWaToko(`Halo *${infoUtama.toko}* (via Profil Toko Dengklokpedia), saya ingin bertanya mengenai produk/layanan Anda.`);
+}
+function pesanLangsung(namaProduk, harga){
+  const vTeks = voucherAktif ? `\n• Voucher Diklaim: ${voucherAktif}` : '';
+  bukaWaToko(`Halo *${infoUtama.toko}*, saya mau pesan dari Halaman Toko Dengklokpedia:\n\n• Produk: ${namaProduk}\n• Harga: Rp ${harga.toLocaleString('id-ID')}${vTeks}\n\nMohon info ketersediaan & pengirimannya ya!`);
+}
+const ULASAN_KEY = 'ulasan_toko_' + infoUtama.toko;
+let daftarUlasan = JSON.parse(localStorage.getItem(ULASAN_KEY) || 'null') || [
+  {nama:'Warga Rengasdengklok', bintang:5, komen:'Pelayanan ramah, harga sesuai warung, dan pengiriman cepat!'}
+];
+function renderUlasan(){
+  const avg = (daftarUlasan.reduce((s,u)=>s+u.bintang,0) / daftarUlasan.length).toFixed(1);
+  document.getElementById('sRating').textContent = `${avg} / 5.0 (${daftarUlasan.length})`;
+  document.getElementById('listUlasan').innerHTML = daftarUlasan.map(u=>`
+    <div style="padding:10px;background:#f8fafc;border-radius:8px;border:1px solid #e2e8f0">
+      <div style="display:flex;justify-content:space-between;margin-bottom:4px">
+        <b>${u.nama}</b>
+        <span>${'⭐'.repeat(u.bintang)}</span>
+      </div>
+      <div style="color:#475569">${u.komen}</div>
+    </div>
+  `).join('');
+}
+renderUlasan();
+function bukaModalRating(){ document.getElementById('modalRating').style.display = 'flex'; }
+function simpanRating(){
+  const bintang = parseInt(document.getElementById('rBintang').value,10);
+  const nama = document.getElementById('rNama').value.trim() || 'Pembeli Dengklok';
+  const komen = document.getElementById('rKomen').value.trim() || 'Mantap & memuaskan!';
+  daftarUlasan.unshift({nama, bintang, komen});
+  localStorage.setItem(ULASAN_KEY, JSON.stringify(daftarUlasan));
+  renderUlasan();
+  document.getElementById('modalRating').style.display = 'none';
+  bukaWaToko(`Halo Admin DENGKLOKPEDIA, ada ulasan baru untuk *${infoUtama.toko}*:\n• Penilai: ${nama}\n• Rating: ${bintang}/5 Bintang\n• Ulasan: "${komen}"`);
+}
+
+</script>
+</body>
+</html>
+
