@@ -86,7 +86,8 @@
   <div class="sub-nav">
     <div>
       <button onclick="bukaModal('modalDaftar')">&#127981; Seller Centre (Buka Lapak Gratis)</button> &nbsp;|&nbsp;
-      <button onclick="bukaAdmin()">&#9881;&#65039; Admin / Edit Foto &amp; Produk</button> &nbsp;|&nbsp;<button onclick="bunyiDengklokpedia()">&#128276; Tes Suara Jingle</button> &nbsp;|&nbsp;
+      <button onclick="bukaAdmin()">&#9881;&#65039; Admin / Edit Foto &amp; Produk</button> &nbsp;|&nbsp;<button onclick="bunyiDengklokpedia()">&#128276; Tes Suara Jingle</button> &nbsp;|&nbsp;<a href="dengklokgo.html" style="color:#fde68a;font-weight:800">&#128757; DengklokGo (Ojek &amp; Kurir)</a> &nbsp;|&nbsp;
+
 
       <span>&#127470;&#127465; Marketplace Lokal Rengasdengklok</span>
     </div>
@@ -376,7 +377,8 @@ function renderProduk(){
       </div>
       <div class="p-foot">
         <button class="btn-beli" onclick="tambahCart(${p.id})">+ Keranjang</button>
-        ${p.link ? `<a href="${p.link}" target="_blank" class="btn-toko">Toko</a>` : ''}
+        <a href="toko.html?toko=${encodeURIComponent(p.toko)}" class="btn-toko">Toko</a>
+
       </div>
     </div>
   `).join('');
