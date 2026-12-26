@@ -77,22 +77,30 @@
   .modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--border)}
   .close-btn{background:#f1f5f9;border:none;width:30px;height:30px;border-radius:7px;font-weight:900;cursor:pointer}
   .inp{width:100%;padding:8px 10px;border:1.5px solid #cbd5e1;border-radius:8px;font-size:.86rem;margin-top:4px;margin-bottom:10px}
-  @media(max-width:860px){.hero-grid{grid-template-columns:1fr}.cat-strip{grid-template-columns:repeat(5,1fr)}.brand-wrap img{height:46px}}
+  @media(max-width:860px){
+  .top-header{position:static!important;padding-bottom:10px}
+  .sub-nav{flex-direction:column;gap:4px;text-align:center;font-size:.72rem}
+  .main-bar{gap:8px;padding-top:6px}
+  .brand-wrap img{height:38px!important}
+  .hot-keywords{display:none}
+  .hero-grid{grid-template-columns:1fr}
+  .cat-strip{grid-template-columns:repeat(5,1fr)}
+}
+
 </style>
 </head>
 <body>
 
 <header class="top-header">
   <div class="sub-nav">
-    <div>
-      <button onclick="bukaModal('modalDaftar')">&#127981; Seller Centre (Buka Lapak Gratis)</button> &nbsp;|&nbsp;
-      <button onclick="bukaAdmin()">&#9881;&#65039; Admin / Edit Foto &amp; Produk</button> &nbsp;|&nbsp;<button onclick="bunyiDengklokpedia()">&#128276; Tes Suara Jingle</button> &nbsp;|&nbsp;<a href="dengklokgo.html" style="color:#fde68a;font-weight:800">&#128757; DengklokGo (Ojek &amp; Kurir)</a> &nbsp;|&nbsp;
-
-
-      <span>&#127470;&#127465; Marketplace Lokal Rengasdengklok</span>
-    </div>
-    <div>&#9989; Terverifikasi Lokasi Nyata &bull; Harga 100% Asli Toko/Warung</div>
+  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center">
+    <button onclick="bukaModal('modalDaftar')">&#127978; Seller Centre (Buka Lapak Gratis)</button>
+    <span>|</span>
+    <a href="dengklokgo.html" style="color:#fde68a;font-weight:800">&#128757; DengklokGo (Ojek &amp; Kurir)</a>
   </div>
+  <div>&#9989; Terverifikasi Lokasi Nyata &bull; Harga 100% Asli Toko/Warung</div>
+</div>
+
   <div class="main-bar">
     <a href="#" class="brand-wrap">
       <img src="logo-dengklokpedia.png" alt="Logo Dengklokpedia">
@@ -304,6 +312,7 @@
 <footer style="background:#0f172a;color:#cbd5e1;text-align:center;padding:22px 16px;font-size:.8rem;margin-top:0">
   <b style="color:#fde68a">DENGKLOKPEDIA</b> &bull; Pasar Digital UMKM, Kuliner, Elektronik, Otomotif &amp; Jasa Warga Rengasdengklok<br>
   Dikelola oleh <b>Garuda NusaOps Digital</b> (NIB: 0512260068393 &bull; 6x Tersertifikasi Kemkomdigi RI) &bull; Admin WA: <b>0858-8891-5557</b>
+<div style="margin-top:8px"><button onclick="bukaAdmin()" style="background:none;border:none;color:#64748b;font-size:.72rem;cursor:pointer">&#9881;&#65039; Panel Pengelola</button></div>
 </footer>
 
 <script>
