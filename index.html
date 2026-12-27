@@ -126,7 +126,7 @@
     </div>
 
     <div class="banner-side">
-      <a href="kedai-bosque.html" target="_blank" class="side-img-card" title="Buka Menu QR Kafe & Resto Kedai BossQu">
+      <a href="toko.html?toko=Kafe%20%26%20Resto%20Kedai%20BossQu" class="side-img-card" title="Buka Menu Kafe & Resto Kedai BossQu">
         <img src="banner-side-1.png" alt="Kedai BossQu - Chef Karna">
       </a>
       <div onclick="bukaModal('modalDaftar')" class="side-img-card" title="Daftar 30 Pelapak Pertama Gratis">
@@ -189,12 +189,24 @@
     <input id="cNama" class="inp" placeholder="Nama lengkap Anda">
     <label style="font-size:.8rem;font-weight:700">Alamat Lengkap / Patokan Desa</label>
     <input id="cAlamat" class="inp" placeholder="Contoh: Perum Amansari Blok B / Dekat Pasar Proklamasi">
+    <label style="font-size:.8rem;font-weight:700">Metode Pengiriman</label>
+    <select id="cKirim" class="inp" onchange="ubahMetodeKirim()">
+      <option value="Kurir DengklokGo (Armada Lokal)">Kurir DengklokGo (Armada Lokal)</option>
+      <option value="Kurir Toko / Mandiri (Diantar Penjual)">Kurir Toko / Mandiri (Diantar Penjual)</option>
+      <option value="Ambil Sendiri di Lapak / Showroom">Ambil Sendiri di Lapak / Showroom</option>
+    </select>
+    <div id="infoKurirMandiri" style="display:none;background:#fffbeb;border:1px solid #fcd34d;color:#92400e;padding:8px 10px;border-radius:8px;font-size:.75rem;margin:-6px 0 10px;line-height:1.4">
+      <b>Catatan Kurir Toko / Mandiri:</b> Pengantaran dilakukan langsung oleh kurir internal toko/pelapak. Waktu tiba, ongkir toko, dan keamanan barang menjadi tanggung jawab pihak toko.
+    </div>
     <label style="font-size:.8rem;font-weight:700">Metode Bayar</label>
     <select id="cBayar" class="inp">
       <option>COD (Bayar Tunai Saat Barang Sampai / Cek Unit)</option>
       <option>Ambil Sendiri di Lapak / Showroom</option>
-      <option>Transfer / Scan QRIS Penjual</option>
+      <option>Transfer / Scan QRIS Resmi Penjual</option>
     </select>
+    <div style="background:#f8fafc;border:1px solid #cbd5e1;color:#334155;padding:8px 10px;border-radius:8px;font-size:.74rem;margin:-4px 0 10px;line-height:1.45">
+      &#128737;&#65039; <b>Info Aman (0% Komisi):</b> Dengklokpedia tidak memungut komisi produk &amp; belum memakai saldo/wallet aplikasi. Utamakan <b>COD</b> atau bayar langsung ke penjual yang sudah terkonfirmasi stok &amp; harganya.
+    </div>
     <div style="display:flex;justify-content:space-between;font-size:1.05rem;font-weight:900;margin:8px 0 12px;color:#ea580c">
       <span>Total Estimasi:</span>
       <span id="cTotal">Rp 0</span>
@@ -444,15 +456,34 @@ function bukaWaUrl(no, teks){
   const url = Array.of('https://api','whatsapp','com/send?phone=' + no + '&text=').join('.') + encodeURIComponent(teks);
   window.open(url, '_blank');
 }
+function ubahMetodeKirim(){
+  const kirim = document.getElementById('cKirim').value;
+  const info = document.getElementById('infoKurirMandiri');
+  if(info){
+    info.style.display = kirim.includes('Kurir Toko') ? 'block' : 'none';
+  }
+}
+
 function checkoutWA(){
   if(!keranjang.length){ alert('Pilih produk terlebih dahulu!'); return; }
-  const nama = document.getElementById('cNama').value || '-';
-  const alamat = document.getElementById('cAlamat').value || '-';
+  const nama = document.getElementById('cNama').value.trim();
+  const alamat = document.getElementById('cAlamat').value.trim();
+  const kirim = document.getElementById('cKirim').value;
   const bayar = document.getElementById('cBayar').value;
+  if(!nama || !alamat){
+    alert('Mohon isi Nama Pemesan dan Alamat Lengkap / Patokan Desa terlebih dahulu.');
+    return;
+  }
   const targetWa = keranjang.every(x=>x.wa===keranjang[0].wa) ? keranjang[0].wa : ADMIN_WA;
   const rincian = keranjang.map(x=>`• ${x.nama} (${x.qty}x) = Rp ${(x.harga*x.qty).toLocaleString('id-ID')}`).join('\n');
+  const catatanKirim = kirim.includes('Kurir Toko')
+    ? '\n• Catatan: Pengantaran via Kurir Toko / Mandiri (tanggung jawab pihak toko)'
+    : '';
+  const ongkirText = kirim.includes('Ambil Sendiri')
+    ? 'Rp 0 (Ambil di Toko)'
+    : `Rp ${ongkirGps.toLocaleString('id-ID')}`;
 
-  bukaWaUrl(targetWa, `Halo DENGKLOKPEDIA, ada pesanan baru:\n\n${rincian}\n• Ongkir GPS: Rp ${ongkirGps.toLocaleString('id-ID')}\n• Total: ${document.getElementById('cTotal').textContent}\n\nPemesan: ${nama}\nAlamat: ${alamat}\nMetode Bayar: ${bayar}`);
+  bukaWaUrl(targetWa, `Halo DENGKLOKPEDIA, ada pesanan baru:\n\n${rincian}\n• Pengiriman: ${kirim}${catatanKirim}\n• Ongkir Estimasi: ${ongkirText}\n• Total: ${document.getElementById('cTotal').textContent}\n\nPemesan: ${nama}\nAlamat: ${alamat}\nMetode Bayar: ${bayar}\n\nMohon konfirmasi stok & harga sebelum pengiriman.`);
 }
 function kirimDaftarLapak(){
   const usaha = document.getElementById('dUsaha').value || '-', wa = document.getElementById('dWa').value || '-';
