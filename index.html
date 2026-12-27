@@ -244,6 +244,16 @@
     </select>
     <label style="font-size:.8rem;font-weight:700">Lokasi Desa / Patokan Jalan</label>
     <input id="dLokasi" class="inp" placeholder="Contoh: Kalijaya dekat jembatan / Taman Siska">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+      <div>
+        <label style="font-size:.8rem;font-weight:700">Jam Buka</label>
+        <input id="dJamBuka" type="time" class="inp" value="08:00">
+      </div>
+      <div>
+        <label style="font-size:.8rem;font-weight:700">Jam Tutup</label>
+        <input id="dJamTutup" type="time" class="inp" value="21:00">
+      </div>
+    </div>
     <label style="font-size:.8rem;font-weight:700">Daftar 3–5 Produk / Menu / Unit Andalan &amp; Harganya</label>
     <textarea id="dMenu" class="inp" rows="3" placeholder="Contoh: Nasi Goreng Rp 20.000, Lemari Plastik Rp 350.000..."></textarea>
     <button onclick="kirimDaftarLapak()" style="width:100%;padding:12px;border:none;border-radius:8px;background:#f59e0b;color:#0f172a;font-weight:900;font-size:.92rem;cursor:pointer">
@@ -291,6 +301,8 @@
       </div>
       <div><label style="font-size:.78rem;font-weight:700">Harga (Angka Saja)</label><input id="aHarga" type="number" class="inp" placeholder="25000"></div>
       <div><label style="font-size:.78rem;font-weight:700">Nama File Foto (Opsional)</label><input id="aFoto" class="inp" placeholder="Contoh: nasgor.jpg"></div>
+      <div><label style="font-size:.78rem;font-weight:700">Jam Buka</label><input id="aJamBuka" type="time" class="inp" value="08:00"></div>
+      <div><label style="font-size:.78rem;font-weight:700">Jam Tutup</label><input id="aJamTutup" type="time" class="inp" value="21:00"></div>
     </div>
     <div style="display:flex;gap:8px;margin-bottom:14px">
       <button onclick="simpanProdukAdmin()" style="flex:1;padding:10px;border:none;border-radius:8px;background:#047857;color:#fff;font-weight:800;cursor:pointer">&#128190; Simpan / Update Produk</button>
@@ -321,7 +333,7 @@
 <script>
 const ADMIN_WA = '6285888915557';
 const PRODUK = [
-  {id:1, mall:'DengklokMall', nama:'Nasi Goreng Seafood Spesial Chef Karna', toko:'Kafe & Resto Kedai BossQu', desa:'Rengasdengklok Selatan', kat:'KULINER', harga:25000, wa:'6281383392599', link:'https://dengklokpedia.github.io/', foto:'', warna:'linear-gradient(135deg,#78350f,#ea580c)'},
+  {id:1, mall:'DengklokMall', nama:'Nasi Goreng Seafood Spesial Chef Karna', toko:'Kafe & Resto Kedai BossQu', desa:'Rengasdengklok Selatan', kat:'KULINER', harga:25000, jamBuka:'10:00', jamTutup:'22:00', wa:'6281383392599', link:'https://dengklokpedia.github.io/', foto:'', warna:'linear-gradient(135deg,#78350f,#ea580c)'},
   {id:2, mall:'DengklokMall', nama:'Udang & Cumi Saus Padang BossQu', toko:'Kafe & Resto Kedai BossQu', desa:'Rengasdengklok Selatan', kat:'KULINER', harga:30000, wa:'6281383392599', link:'https://dengklokpedia.github.io/', foto:'', warna:'linear-gradient(135deg,#991b1b,#f59e0b)'},
   {id:3, mall:'Terlaris', nama:'Seblak Ceker Mercon & Tulang Rangu Kuah Pedas', toko:'Kedai Seblak Teh Rina Tamsis', desa:'Rengasdengklok Selatan', kat:'KULINER', harga:15000, wa:ADMIN_WA, link:'', foto:'', warna:'linear-gradient(135deg,#991b1b,#ef4444)'},
   {id:4, mall:'Terlaris', nama:'Ayam Geprek Sambal Matah + Es Teh Jumbo', toko:'Geprek Juara Proklamasi', desa:'Amansari', kat:'KULINER', harga:18000, wa:ADMIN_WA, link:'', foto:'', warna:'linear-gradient(135deg,#b45309,#f59e0b)'},
@@ -384,6 +396,7 @@ function renderProduk(){
         <div class="p-body">
           <div class="p-title">${p.nama}</div>
           <div class="p-store">&#127978; ${p.toko}</div>
+          <div style="font-size:.71rem;color:#047857;font-weight:700;margin-bottom:6px">&#128336; Buka ${p.jamBuka || '08:00'} – ${p.jamTutup || '21:00'} WIB</div>
           <div class="p-price">Rp ${p.harga.toLocaleString('id-ID')}</div>
         </div>
       </div>
@@ -488,7 +501,9 @@ function checkoutWA(){
 function kirimDaftarLapak(){
   const usaha = document.getElementById('dUsaha').value || '-', wa = document.getElementById('dWa').value || '-';
   const kat = document.getElementById('dKat').value, lok = document.getElementById('dLokasi').value || '-', menu = document.getElementById('dMenu').value || '-';
-  bukaWaUrl(ADMIN_WA, `Halo Admin DENGKLOKPEDIA, saya mau daftar 30 Pelapak Pertama Gratis:\n• Nama Usaha: ${usaha}\n• Pemilik & WA: ${wa}\n• Kategori: ${kat}\n• Lokasi Desa: ${lok}\n• Produk & Harga:\n${menu}`);
+  const jamBuka = document.getElementById('dJamBuka').value || '08:00';
+  const jamTutup = document.getElementById('dJamTutup').value || '21:00';
+  bukaWaUrl(ADMIN_WA, `Halo Admin DENGKLOKPEDIA, saya mau daftar 30 Pelapak Pertama Gratis:\n• Nama Usaha: ${usaha}\n• Pemilik & WA: ${wa}\n• Kategori: ${kat}\n• Lokasi Desa: ${lok}\n• Jam Operasional: ${jamBuka} – ${jamTutup} WIB\n• Produk & Harga:\n${menu}`);
 }
 function bukaAdmin(){
   if(prompt('Masukkan PIN Admin Dengklokpedia (Default: 1945):') !== '1945'){ alert('PIN salah!'); return; }
@@ -503,6 +518,8 @@ function editProdukAdmin(id){
   document.getElementById('aToko').value = p.toko; document.getElementById('aKat').value = p.kat;
   document.getElementById('aDesa').value = p.desa; document.getElementById('aHarga').value = p.harga;
   document.getElementById('aFoto').value = p.foto || '';
+  document.getElementById('aJamBuka').value = p.jamBuka || '08:00';
+  document.getElementById('aJamTutup').value = p.jamTutup || '21:00';
 }
 function simpanProdukAdmin(){
   const id = parseInt(document.getElementById('aId').value,10);
@@ -512,6 +529,8 @@ function simpanProdukAdmin(){
     toko: document.getElementById('aToko').value || 'Mitra Dengklok',
     kat: document.getElementById('aKat').value, desa: document.getElementById('aDesa').value,
     harga: parseInt(document.getElementById('aHarga').value,10) || 10000,
+    jamBuka: document.getElementById('aJamBuka').value || '08:00',
+    jamTutup: document.getElementById('aJamTutup').value || '21:00',
     wa: ADMIN_WA, link:'', foto: document.getElementById('aFoto').value.trim(),
     warna: 'linear-gradient(135deg,#065f46,#10b981)'
   };
