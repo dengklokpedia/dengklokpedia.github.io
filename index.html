@@ -79,7 +79,12 @@
     .hot-keywords{display:none}
     .hero-grid{grid-template-columns:1fr}
     .cat-strip{grid-template-columns:repeat(5,1fr)}
+    .admin-grid{grid-template-columns:1fr!important}
+    .admin-actions{flex-direction:column}
   }
+  .admin-row{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:1px solid #f1f5f9;flex-wrap:wrap}
+  .admin-row-meta{flex:1;min-width:210px}
+  .admin-row-btns{display:flex;gap:5px;flex-wrap:wrap}
 </style>
 </head>
 <body>
@@ -269,13 +274,13 @@
       <h3>&#9881;&#65039; Panel Admin — Tambah &amp; Edit Foto Produk</h3>
       <button class="close-btn" onclick="tutupModal('modalAdmin')">&#10005;</button>
     </div>
-    <p style="font-size:.78rem;color:#475569;margin-bottom:10px">
-      Simpan file foto produk (misal: <b>nasgor.jpg</b>) di folder yang sama dengan <b>index.html</b>, lalu masukkan nama file fotonya di bawah ini.
+    <p style="font-size:.76rem;color:#475569;margin-bottom:10px;line-height:1.45">
+      Simpan foto di repo (misal: <b>kedai-bossqu/nasgor.jpg</b> atau <b>nasgor.jpg</b>), lalu isi path-nya. Perubahan tersimpan di <i>browser</i> ini (<i>localStorage</i>) — gunakan <b>Salin Data Permanen</b> lalu <i>commit</i> ke GitHub agar tampil di semua perangkat.
     </p>
     <input type="hidden" id="aId">
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
-      <div><label style="font-size:.78rem;font-weight:700">Nama Produk / Jasa</label><input id="aNama" class="inp" placeholder="Contoh: Nasi Goreng Seafood"></div>
-      <div><label style="font-size:.78rem;font-weight:700">Nama Toko / Lapak</label><input id="aToko" class="inp" placeholder="Contoh: Kedai BossQu"></div>
+    <div class="admin-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+      <div><label style="font-size:.78rem;font-weight:700">Nama Produk / Jasa</label><input id="aNama" class="inp" placeholder="Nasi Goreng Seafood"></div>
+      <div><label style="font-size:.78rem;font-weight:700">Nama Toko / Lapak</label><input id="aToko" class="inp" placeholder="Kedai BossQu"></div>
       <div><label style="font-size:.78rem;font-weight:700">Kategori</label>
         <select id="aKat" class="inp">
           <option value="KULINER">Kuliner &amp; Kafe</option><option value="OLEHOLEH">Khas Dengklok</option>
@@ -287,8 +292,8 @@
       </div>
       <div><label style="font-size:.78rem;font-weight:700">Desa / Wilayah</label>
         <select id="aDesa" class="inp">
-          <option value="Rengasdengklok Selatan">Rengasdengklok Selatan</option>
-          <option value="Rengasdengklok Utara">Rengasdengklok Utara</option>
+          <option value="Rengasdengklok Selatan">Rdk Selatan</option>
+          <option value="Rengasdengklok Utara">Rdk Utara</option>
           <option value="Amansari">Amansari</option>
           <option value="Kertasari">Kertasari</option>
           <option value="Karyasari">Karyasari</option>
@@ -296,19 +301,24 @@
           <option value="Kalangsuria">Kalangsuria</option>
           <option value="Dukuhkarya">Dukuhkarya</option>
           <option value="Dewisari">Dewisari</option>
-          <option value="Jayakerta / Kutawaluya / Sekitar">Jayakerta / Kutawaluya / Sekitar</option>
+          <option value="Jayakerta / Kutawaluya / Sekitar">Luar Kec. Rdk</option>
         </select>
       </div>
       <div><label style="font-size:.78rem;font-weight:700">Harga (Angka Saja)</label><input id="aHarga" type="number" class="inp" placeholder="25000"></div>
-      <div><label style="font-size:.78rem;font-weight:700">Nama File Foto (Opsional)</label><input id="aFoto" class="inp" placeholder="Contoh: nasgor.jpg"></div>
+      <div><label style="font-size:.78rem;font-weight:700">WA Toko (628...)</label><input id="aWa" class="inp" placeholder="6285888915557"></div>
+      <div style="grid-column:1/-1"><label style="font-size:.78rem;font-weight:700">Path / Nama File Foto (Opsional)</label><input id="aFoto" class="inp" placeholder="kedai-bossqu/nasgor.jpg"></div>
       <div><label style="font-size:.78rem;font-weight:700">Jam Buka</label><input id="aJamBuka" type="time" class="inp" value="08:00"></div>
       <div><label style="font-size:.78rem;font-weight:700">Jam Tutup</label><input id="aJamTutup" type="time" class="inp" value="21:00"></div>
     </div>
-    <div style="display:flex;gap:8px;margin-bottom:14px">
-      <button onclick="simpanProdukAdmin()" style="flex:1;padding:10px;border:none;border-radius:8px;background:#047857;color:#fff;font-weight:800;cursor:pointer">&#128190; Simpan / Update Produk</button>
-      <button onclick="eksporKodeProduk()" style="padding:10px 12px;border:1.5px solid #047857;border-radius:8px;background:#ecfdf5;color:#047857;font-weight:800;cursor:pointer">&#128203; Salin Data Permanen</button>
+    <div class="admin-actions" style="display:flex;gap:8px;margin-bottom:8px">
+      <button onclick="simpanProdukAdmin()" style="flex:1;padding:10px;border:none;border-radius:8px;background:#047857;color:#fff;font-weight:800;cursor:pointer">&#128190; Simpan / Update</button>
+      <button onclick="resetFormAdmin()" style="padding:10px 12px;border:1.5px solid #cbd5e1;border-radius:8px;background:#f8fafc;color:#334155;font-weight:700;cursor:pointer">Batal / Bersihkan</button>
     </div>
-    <div id="listAdminProduk" style="max-height:200px;overflow-y:auto;border-top:1px solid #e2e8f0;padding-top:8px;font-size:.8rem"></div>
+    <div class="admin-actions" style="display:flex;gap:8px;margin-bottom:14px">
+      <button onclick="eksporKodeProduk()" style="flex:1;padding:9px 12px;border:1.5px solid #047857;border-radius:8px;background:#ecfdf5;color:#047857;font-weight:800;cursor:pointer;font-size:.82rem">&#128203; Salin Data Permanen</button>
+      <button onclick="resetDefaultProduk()" style="padding:9px 12px;border:1.5px solid #fca5a5;border-radius:8px;background:#fef2f2;color:#b91c1c;font-weight:800;cursor:pointer;font-size:.82rem">&#8634; Reset Default</button>
+    </div>
+    <div id="listAdminProduk" style="max-height:220px;overflow-y:auto;border-top:1px solid #e2e8f0;padding-top:8px;font-size:.8rem"></div>
   </div>
 </div>
 
@@ -361,6 +371,7 @@ const PRODUK = [
   {id:24, mall:'Official', nama:'Cetak Kartu QR Meja & Spanduk Promosi Toko', toko:'Percetakan Cepat Proklamasi', desa:'Amansari', kat:'DIGITAL', harga:35000, wa:ADMIN_WA, link:'', foto:'', warna:'linear-gradient(135deg,#1e1b4b,#4f46e5)'}
 ];
 
+const DEFAULT_PRODUK = PRODUK.map(x=>({...x}));
 const DB_KEY = 'dengklokpedia_produk_v1';
 const simpanDb = JSON.parse(localStorage.getItem(DB_KEY) || 'null');
 if(simpanDb && Array.isArray(simpanDb)){ PRODUK.length = 0; PRODUK.push(...simpanDb); }
@@ -512,40 +523,62 @@ function bukaAdmin(){
   renderAdminList(); bukaModal('modalAdmin');
 }
 function renderAdminList(){
-  document.getElementById('listAdminProduk').innerHTML = PRODUK.map(p=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid #f1f5f9"><div><b>${p.nama}</b> (${p.toko})<br><small style="color:#047857">Desa: ${p.desa} | Foto: ${p.foto || 'Belum ada'}</small></div><div style="display:flex;gap:4px"><button onclick="editProdukAdmin(${p.id})" style="padding:4px 8px;border:1px solid #cbd5e1;border-radius:5px;cursor:pointer">Edit</button><button onclick="hapusProdukAdmin(${p.id})" style="padding:4px 8px;border:none;background:#fee2e2;color:#b91c1c;border-radius:5px;cursor:pointer">Hapus</button></div></div>`).join('');
+  document.getElementById('listAdminProduk').innerHTML = PRODUK.map(p=>`<div class="admin-row"><div class="admin-row-meta"><b>${p.nama}</b> (${p.toko})<br><small style="color:#047857">Desa: ${p.desa} | Jam: ${p.jamBuka || '08:00'}–${p.jamTutup || '21:00'} | Foto: ${p.foto || 'Belum ada'} | WA: ${p.wa || ADMIN_WA}</small></div><div class="admin-row-btns"><button onclick="editProdukAdmin(${p.id})" style="padding:4px 8px;border:1px solid #cbd5e1;border-radius:5px;cursor:pointer">Edit</button><button onclick="hapusProdukAdmin(${p.id})" style="padding:4px 8px;border:none;background:#fee2e2;color:#b91c1c;border-radius:5px;cursor:pointer">Hapus</button></div></div>`).join('');
 }
 function editProdukAdmin(id){
   const p = PRODUK.find(x=>x.id===id); if(!p) return;
   document.getElementById('aId').value = p.id; document.getElementById('aNama').value = p.nama;
   document.getElementById('aToko').value = p.toko; document.getElementById('aKat').value = p.kat;
   document.getElementById('aDesa').value = p.desa; document.getElementById('aHarga').value = p.harga;
+  document.getElementById('aWa').value = p.wa || ADMIN_WA;
   document.getElementById('aFoto').value = p.foto || '';
   document.getElementById('aJamBuka').value = p.jamBuka || '08:00';
   document.getElementById('aJamTutup').value = p.jamTutup || '21:00';
 }
+function resetFormAdmin(){
+  document.getElementById('aId').value = '';
+  document.getElementById('aNama').value = '';
+  document.getElementById('aToko').value = '';
+  document.getElementById('aHarga').value = '';
+  document.getElementById('aWa').value = '';
+  document.getElementById('aFoto').value = '';
+  document.getElementById('aJamBuka').value = '08:00';
+  document.getElementById('aJamTutup').value = '21:00';
+}
 function simpanProdukAdmin(){
   const id = parseInt(document.getElementById('aId').value,10);
+  const waInput = (document.getElementById('aWa').value || '').replace(/[^0-9]/g,'') || ADMIN_WA;
   const data = {
     id: id || Date.now(), mall:'Pilih Lokal',
-    nama: document.getElementById('aNama').value || 'Produk Baru',
-    toko: document.getElementById('aToko').value || 'Mitra Dengklok',
+    nama: document.getElementById('aNama').value.trim() || 'Produk Baru',
+    toko: document.getElementById('aToko').value.trim() || 'Mitra Dengklok',
     kat: document.getElementById('aKat').value, desa: document.getElementById('aDesa').value,
     harga: parseInt(document.getElementById('aHarga').value,10) || 10000,
     jamBuka: document.getElementById('aJamBuka').value || '08:00',
     jamTutup: document.getElementById('aJamTutup').value || '21:00',
-    wa: ADMIN_WA, link:'', foto: document.getElementById('aFoto').value.trim(),
+    wa: waInput, link:'', foto: document.getElementById('aFoto').value.trim(),
     warna: 'linear-gradient(135deg,#065f46,#10b981)'
   };
   const idx = PRODUK.findIndex(x=>x.id===id);
   if(idx>-1) PRODUK[idx] = {...PRODUK[idx], ...data}; else PRODUK.unshift(data);
   localStorage.setItem(DB_KEY, JSON.stringify(PRODUK));
-  document.getElementById('aId').value = '';
+  resetFormAdmin();
   renderProduk(); renderAdminList(); alert('Produk & foto berhasil disimpan!');
 }
 function hapusProdukAdmin(id){
-  if(!confirm('Hapus produk ini?')) return;
+  const p = PRODUK.find(x=>x.id===id);
+  if(!confirm(`Hapus produk "${p ? p.nama : id}"?`)) return;
   const idx = PRODUK.findIndex(x=>x.id===id);
   if(idx>-1){ PRODUK.splice(idx,1); localStorage.setItem(DB_KEY, JSON.stringify(PRODUK)); renderProduk(); renderAdminList(); }
+}
+function resetDefaultProduk(){
+  if(!confirm('Kembalikan daftar produk ke bawaan awal & hapus perubahan lokal di browser ini?')) return;
+  localStorage.removeItem(DB_KEY);
+  PRODUK.length = 0;
+  PRODUK.push(...DEFAULT_PRODUK.map(x=>({...x})));
+  resetFormAdmin();
+  renderProduk(); renderAdminList();
+  alert('Daftar produk dikembalikan ke bawaan awal.');
 }
 function eksporKodeProduk(){
   navigator.clipboard?.writeText('const PRODUK = ' + JSON.stringify(PRODUK, null, 2) + ';');
