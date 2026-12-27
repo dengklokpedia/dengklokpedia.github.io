@@ -519,7 +519,7 @@ function kirimDaftarLapak(){
   bukaWaUrl(ADMIN_WA, `Halo Admin DENGKLOKPEDIA, saya mau daftar 30 Pelapak Pertama Gratis:\n• Nama Usaha: ${usaha}\n• Pemilik & WA: ${wa}\n• Kategori: ${kat}\n• Lokasi Desa: ${lok}\n• Jam Operasional: ${jamBuka} – ${jamTutup} WIB\n• Produk & Harga:\n${menu}`);
 }
 function bukaAdmin(){
-  if(prompt('Masukkan PIN Admin Dengklokpedia (Default: 1945):') !== '1945'){ alert('PIN salah!'); return; }
+  if(prompt('Masukkan PIN Admin Dengklokpedia:') !== '1945'){ alert('PIN salah!'); return; }
   renderAdminList(); bukaModal('modalAdmin');
 }
 function renderAdminList(){
