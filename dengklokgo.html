@@ -8,6 +8,7 @@
   :root{
     --primary:#047857;--primary-bright:#10b981;--primary-soft:#ecfdf5;
     --gold:#f59e0b;--navy:#0f172a;--bg:#f8fafc;--text:#1e293b;--muted:#475569;--border:#e2e8f0;
+    --danger:#dc2626;
   }
   *{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',system-ui,-apple-system,sans-serif}
   body{background:var(--bg);color:var(--text);padding-bottom:76px}
@@ -15,8 +16,6 @@
   /* HEADER */
   .top-bar{background:linear-gradient(135deg,#064e3b,#047857);color:#fff;padding:12px 18px;position:sticky;top:0;z-index:90;box-shadow:0 4px 14px rgba(0,0,0,.14)}
   .top-wrap{max-width:1100px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-  .logo-txt{font-size:1.45rem;font-weight:900;letter-spacing:-.5px;display:flex;align-items:center;gap:8px}
-  .logo-badge{background:var(--gold);color:var(--navy);font-size:.7rem;font-weight:900;padding:3px 8px;border-radius:6px}
   .nav-btns{display:flex;gap:8px;flex-wrap:wrap}
   .btn-back{background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.25);padding:8px 13px;border-radius:9px;font-size:.82rem;font-weight:700;text-decoration:none}
   .btn-driver{background:var(--gold);color:var(--navy);border:none;padding:8px 14px;border-radius:9px;font-size:.82rem;font-weight:900;cursor:pointer}
@@ -43,10 +42,19 @@
   .order-card{background:#fff;border:1.5px solid var(--border);border-radius:16px;padding:22px;box-shadow:0 8px 22px rgba(15,23,42,.05)}
   .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
   label{display:block;font-size:.82rem;font-weight:700;color:var(--navy);margin-bottom:4px}
-  .inp{width:100%;padding:10px 12px;border:1.5px solid #cbd5e1;border-radius:10px;font-size:.9rem;margin-bottom:12px}
+  .req{color:var(--danger)}
+  .inp{width:100%;padding:10px 12px;border:1.5px solid #cbd5e1;border-radius:10px;font-size:.9rem;margin-bottom:12px;background:#fff}
+  .inp:focus{outline:none;border-color:var(--primary)}
+  .jastip-box{display:none;background:#fffbeb;border:1.5px solid #fcd34d;border-radius:12px;padding:14px;margin-bottom:12px}
+  .jastip-box.show{display:block}
   .gps-box{background:#ecfdf5;border:1.5px solid #a7f3d0;border-radius:12px;padding:14px;margin-bottom:14px}
-  .btn-gps{background:var(--primary);color:#fff;border:none;padding:8px 14px;border-radius:8px;font-weight:800;font-size:.8rem;cursor:pointer}
-  .btn-order{width:100%;padding:14px;border:none;border-radius:11px;background:#16a34a;color:#fff;font-weight:900;font-size:1rem;cursor:pointer}
+  .gps-controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+  .btn-gps{background:var(--primary);color:#fff;border:none;padding:9px 14px;border-radius:8px;font-weight:800;font-size:.8rem;cursor:pointer}
+  .btn-gps-sec{background:#fff;color:var(--primary);border:1.5px solid var(--primary);padding:8px 12px;border-radius:8px;font-weight:800;font-size:.78rem;cursor:pointer}
+  .rincian-tarif{margin-top:10px;padding-top:10px;border-top:1px dashed #6ee7b7;font-size:.8rem;color:#065f46;display:grid;gap:4px}
+  .btn-order{width:100%;padding:14px;border:none;border-radius:11px;background:#16a34a;color:#fff;font-weight:900;font-size:1rem;cursor:pointer;transition:.15s}
+  .btn-order:hover{background:#15803d}
+  .note-box{background:#f1f5f9;border-radius:10px;padding:10px 12px;font-size:.76rem;color:#475569;margin-top:12px;line-height:1.45}
 
   /* MODAL DRIVER */
   .modal{display:none;position:fixed;inset:0;z-index:120;background:rgba(15,23,42,.68);align-items:center;justify-content:center;padding:16px}
@@ -62,7 +70,7 @@
     <a href="dengklokgo.html" style="background:#fff;padding:6px 14px;border-radius:12px;display:flex;align-items:center;box-shadow:0 2px 8px rgba(0,0,0,.1)">
       <img src="logo-dengklokgo.png" alt="Logo DengklokGo" style="height:56px;object-fit:contain;display:block">
     </a>
-<div class="nav-btns">
+    <div class="nav-btns">
       <a href="index.html" class="btn-back">&larr; Kembali ke Dengklokpedia</a>
       <button class="btn-driver" onclick="bukaModal('modalDriver')">+ Daftar Jadi Driver Lokal</button>
     </div>
@@ -116,34 +124,65 @@
 
     <div class="grid2">
       <div>
-        <label>Nama Pemesan</label>
-        <input id="oNama" class="inp" placeholder="Nama lengkap Anda">
+        <label>Nama Pemesan <span class="req">*</span></label>
+        <input id="oNama" class="inp" placeholder="Nama lengkap Anda" required>
       </div>
       <div>
-        <label>Desa / Wilayah Penjemputan</label>
-        <select id="oDesa" class="inp">
-          <option>Rengasdengklok Selatan (Tamsis)</option>
-          <option>Rengasdengklok Utara</option>
-          <option>Amansari (Jl. Proklamasi)</option>
-          <option>Kertasari</option>
-          <option>Karyasari</option>
-          <option>Kalangsari</option>
-          <option>Kalangsuria</option>
-          <option>Dukuhkarya</option>
-          <option>Dewisari</option>
-          <option>Jayakerta / Kutawaluya / Sekitar</option>
-        </select>
+        <label>Nomor WhatsApp Pemesan <span class="req">*</span></label>
+        <input id="oWa" class="inp" type="tel" placeholder="Contoh: 0857xxxxxxxx" required>
       </div>
     </div>
 
     <div class="grid2">
       <div>
-        <label>Titik Jemput / Lokasi Toko / Pasar</label>
-        <input id="oJemput" class="inp" placeholder="Contoh: Depan SDN Karyasari 1 / Kedai BossQu">
+        <label>Desa / Wilayah Penjemputan</label>
+        <select id="oDesa" class="inp" onchange="cekStatusWilayah()">
+          <option value="Rengasdengklok Selatan">1. Desa Rengasdengklok Selatan (Tamsis)</option>
+          <option value="Rengasdengklok Utara">2. Desa Rengasdengklok Utara</option>
+          <option value="Amansari">3. Desa Amansari (Jl. Proklamasi)</option>
+          <option value="Kertasari">4. Desa Kertasari</option>
+          <option value="Karyasari">5. Desa Karyasari</option>
+          <option value="Kalangsari">6. Desa Kalangsari</option>
+          <option value="Kalangsuria">7. Desa Kalangsuria</option>
+          <option value="Dukuhkarya">8. Desa Dukuhkarya</option>
+          <option value="Dewisari">9. Desa Dewisari</option>
+          <option value="Jayakerta / Kutawaluya / Sekitar">Luar Kec. Rdk (Jayakerta / Kutawaluya — Konfirmasi Armada)</option>
+        </select>
       </div>
       <div>
-        <label>Alamat Tujuan Pengantaran</label>
-        <input id="oTujuan" class="inp" placeholder="Contoh: Perum Amansari Blok C / Dekat Pasar Lama">
+        <label>Perkiraan Jarak Jemput &rarr; Tujuan</label>
+        <select id="oJarakManual" class="inp" onchange="ubahJarakManual()">
+          <option value="2">Dekat: 0 – 2 km (Rp 5.000)</option>
+          <option value="3">Sedang: ± 3 km (Rp 7.500)</option>
+          <option value="4">Sedang: ± 4 km (Rp 10.000)</option>
+          <option value="5">Jauh: ± 5 km (Rp 12.500)</option>
+          <option value="7">Antar Desa: ± 7 km (Rp 17.500)</option>
+          <option value="10">Luar Wilayah: ± 10 km (Rp 25.000)</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="warnWilayah" style="display:none;background:#fef2f2;border:1px solid #fecaca;color:#991b1b;padding:8px 12px;border-radius:8px;font-size:.78rem;margin-bottom:12px">
+      &#9888;&#65039; Wilayah di luar 9 desa Rengasdengklok: admin akan konfirmasi ketersediaan driver &amp; tarif final sebelum penjemputan.
+    </div>
+
+    <div class="grid2">
+      <div>
+        <label>Titik Jemput / Lokasi Toko / Pasar <span class="req">*</span></label>
+        <input id="oJemput" class="inp" placeholder="Contoh: Depan SDN Karyasari 1 / Kedai BossQu" required>
+      </div>
+      <div>
+        <label>Alamat Tujuan Pengantaran <span class="req">*</span></label>
+        <input id="oTujuan" class="inp" placeholder="Contoh: Perum Amansari Blok C / Dekat Pasar Lama" required>
+      </div>
+    </div>
+
+    <!-- KHUSUS JASTIP -->
+    <div id="boxJastip" class="jastip-box">
+      <label style="color:#92400e">&#128722; Estimasi Nominal Talangan Belanja (Rp)</label>
+      <input id="oTalangan" class="inp" type="number" min="0" step="1000" value="0" oninput="hitungUlangTarif()" placeholder="Contoh: 50000" style="margin-bottom:6px">
+      <div style="font-size:.75rem;color:#92400e">
+        *Catatan: Untuk belanja di atas <b>Rp 100.000</b>, admin dapat meminta konfirmasi/DP terlebih dahulu sebelum driver membeli barang.
       </div>
     </div>
 
@@ -153,17 +192,27 @@
     <div class="gps-box">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
         <div>
-          <div style="font-size:.82rem;font-weight:700;color:#065f46">Estimasi Ongkir Otomatis (Radar GPS):</div>
-          <div id="vTarif" style="font-size:1.3rem;font-weight:900;color:#047857">Rp 5.000 <small style="font-size:.78rem;font-weight:600">(Tarif Dasar 0–2 km)</small></div>
+          <div style="font-size:.82rem;font-weight:700;color:#065f46">Estimasi Biaya DengklokGo:</div>
+          <div id="vTarif" style="font-size:1.35rem;font-weight:900;color:#047857">Rp 5.000 <small style="font-size:.78rem;font-weight:600">(Jarak ± 2 km)</small></div>
         </div>
-        <button type="button" class="btn-gps" onclick="hitungTarifGPS()">&#128225; Deteksi Jarak GPS Saya</button>
+        <div class="gps-controls">
+          <button type="button" class="btn-gps" onclick="hitungTarifGPS()">&#128225; Deteksi Titik GPS Saya</button>
+          <button type="button" class="btn-gps-sec" onclick="resetJarakManual()">Pakai Pilihan Manual</button>
+        </div>
       </div>
-      <div id="vJarakInfo" style="font-size:.78rem;color:#047857;margin-top:6px">Klik tombol GPS untuk menghitung perkiraan jarak dari pusat Rengasdengklok.</div>
+      <div id="vJarakInfo" style="font-size:.78rem;color:#047857;margin-top:6px">
+        Default memakai pilihan jarak manual (0–2 km). Klik GPS untuk menyertakan koordinat lokasi Anda saat ini.
+      </div>
+      <div id="vRincian" class="rincian-tarif"></div>
     </div>
 
     <button type="button" class="btn-order" onclick="kirimOrderGo()">
       &#128757; Panggil Driver DengklokGo via WhatsApp Sekarang
     </button>
+
+    <div class="note-box">
+      <b>Info Operasional:</b> Tarif final dikonfirmasi kembali oleh admin dispatch sesuai jarak tempuh jalan sebenarnya. Pastikan nomor WhatsApp pemesan aktif agar driver mudah menghubungi saat tiba di titik jemput.
+    </div>
   </div>
 </main>
 
@@ -177,55 +226,134 @@
     <p style="font-size:.8rem;color:#475569;margin-bottom:10px">
       Terbuka untuk warga Rengasdengklok &amp; Karawang Utara yang memiliki motor layak jalan, SIM C, &amp; STNK aktif. <b>Ongkir 100% langsung masuk kantong driver!</b>
     </p>
-    <label>Nama Lengkap (Sesuai KTP)</label>
+    <label>Nama Lengkap (Sesuai KTP) <span class="req">*</span></label>
     <input id="drNama" class="inp" placeholder="Nama lengkap calon driver">
-    <label>Nomor WhatsApp Aktif</label>
-    <input id="drWa" class="inp" placeholder="Contoh: 0857xxxxxxxx">
-    <label>Desa Domisili / Pangkalan</label>
+    <label>Nomor WhatsApp Aktif <span class="req">*</span></label>
+    <input id="drWa" class="inp" type="tel" placeholder="Contoh: 0857xxxxxxxx">
+    <label>Desa Domisili / Pangkalan <span class="req">*</span></label>
     <input id="drDesa" class="inp" placeholder="Contoh: Desa Amansari / Pangkalan Tamsis">
-    <label>Jenis Motor &amp; Nomor Polisi</label>
+    <label>Jenis Motor &amp; Nomor Polisi <span class="req">*</span></label>
     <input id="drMotor" class="inp" placeholder="Contoh: Honda Beat - T 1234 XY">
     <button type="button" onclick="daftarDriverWA()" style="width:100%;padding:12px;border:none;border-radius:10px;background:#f59e0b;color:#0f172a;font-weight:900;font-size:.94rem;cursor:pointer">
-      &#128640; Kirim Data &amp; Foto SIM/STNK ke Admin Dispatch
+      &#128640; Kirim Pendaftaran ke Admin Dispatch
     </button>
+    <p style="font-size:.72rem;color:#64748b;margin-top:8px;line-height:1.4">
+      *Verifikasi KTP, SIM C, dan STNK dilakukan secara privat bersama admin basecamp (dekat Polsek Rengasdengklok) dan tidak disebarkan ke pihak ketiga.
+    </p>
   </div>
 </div>
 
 <footer style="background:#0f172a;color:#cbd5e1;text-align:center;padding:22px 16px;font-size:.8rem;margin-top:28px">
   <b style="color:#fde68a">DENGKLOKGO</b> &bull; Bagian dari Ekosistem Digital <b>Dengklokpedia</b><br>
-  Dikelola oleh <b>Teten Suratman, S.A.P.</b> (NIB: 0512260068393) &bull; Pusat Dispatch WA: <b>0858-8891-5557</b>
+  Dikelola oleh <b>Garuda NusaOps Digital</b> (NIB: 0512260068393) &bull; Pusat Dispatch WA: <b>0858-8891-5557</b>
 </footer>
 
 <script>
 const DISPATCH_WA = '6285888915557';
 let layananAktif = 'Ojek Antar Jemput Penumpang';
+let jarakKmAktif = 2;
+let koordinatGps = null; // {lat, lon} jika user pakai GPS
+let ongkirJarak = 5000;
+let biayaJastip = 0;
+let talanganBelanja = 0;
 let tarifEstimasi = 5000;
+
+function formatRp(n){
+  return 'Rp ' + Math.round(n).toLocaleString('id-ID');
+}
+
+function hitungTarifDariKm(km){
+  if (km <= 2) return 5000;
+  return Math.ceil(km) * 2500;
+}
+
+function hitungUlangTarif(){
+  ongkirJarak = hitungTarifDariKm(jarakKmAktif);
+  const isJastip = layananAktif.includes('Jastip');
+  biayaJastip = isJastip ? 3000 : 0;
+  const rawTalangan = parseInt(document.getElementById('oTalangan').value, 10);
+  talanganBelanja = (isJastip && !isNaN(rawTalangan) && rawTalangan > 0) ? rawTalangan : 0;
+  tarifEstimasi = ongkirJarak + biayaJastip;
+
+  document.getElementById('vTarif').innerHTML =
+    `${formatRp(tarifEstimasi)} <small style="font-size:.78rem;font-weight:600">(Jarak ± ${jarakKmAktif.toFixed(1).replace('.0','')} km${isJastip ? ' + Jastip' : ''})</small>`;
+
+  let rincian = `<div>• Ongkir Jarak (± ${jarakKmAktif.toFixed(1).replace('.0','')} km): <b>${formatRp(ongkirJarak)}</b></div>`;
+  if (isJastip) {
+    rincian += `<div>• Jasa Titip Beli (Jastip): <b>${formatRp(biayaJastip)}</b></div>`;
+    if (talanganBelanja > 0) {
+      rincian += `<div>• Estimasi Talangan Belanja: <b>${formatRp(talanganBelanja)}</b></div>`;
+      rincian += `<div>• Perkiraan Total Bayar ke Driver: <b>${formatRp(tarifEstimasi + talanganBelanja)}</b></div>`;
+    }
+  }
+  document.getElementById('vRincian').innerHTML = rincian;
+}
 
 function pilihLayanan(nama, el){
   layananAktif = nama;
   document.getElementById('lblLayanan').textContent = nama;
   document.querySelectorAll('.srv-box').forEach(b=>b.classList.remove('active'));
   el.classList.add('active');
+  const boxJastip = document.getElementById('boxJastip');
+  if (nama.includes('Jastip')) {
+    boxJastip.classList.add('show');
+  } else {
+    boxJastip.classList.remove('show');
+  }
+  hitungUlangTarif();
+}
+
+function cekStatusWilayah(){
+  const desa = document.getElementById('oDesa').value;
+  document.getElementById('warnWilayah').style.display = desa.includes('Jayakerta') ? 'block' : 'none';
+}
+
+function ubahJarakManual(){
+  jarakKmAktif = parseFloat(document.getElementById('oJarakManual').value) || 2;
+  koordinatGps = null;
+  document.getElementById('vJarakInfo').textContent =
+    `Menggunakan perkiraan jarak manual (± ${jarakKmAktif} km). Tarif final dikonfirmasi admin dispatch.`;
+  hitungUlangTarif();
+}
+
+function resetJarakManual(){
+  ubahJarakManual();
 }
 
 function hitungTarifGPS(){
-  if(!navigator.geolocation){ alert('Browser tidak mendukung GPS.'); return; }
+  if(!navigator.geolocation){
+    alert('Browser tidak mendukung GPS. Silakan gunakan pilihan jarak manual.');
+    return;
+  }
   document.getElementById('vJarakInfo').textContent = 'Mendeteksi titik koordinat GPS Anda...';
   navigator.geolocation.getCurrentPosition(pos=>{
-    const lat1=-6.166605, lon1=107.300202;
-    const lat2=pos.coords.latitude, lon2=pos.coords.longitude;
-    const R=6371, dLat=(lat2-lat1)*Math.PI/180, dLon=(lon2-lon1)*Math.PI/180;
-    const a=Math.sin(dLat/2)**2 + Math.cos(lat1*Math.PI/180)*Math.cos(lat2*Math.PI/180)*Math.sin(dLon/2)**2;
+    const lat1 = -6.166605, lon1 = 107.300202; // Pusat Rengasdengklok
+    const lat2 = pos.coords.latitude, lon2 = pos.coords.longitude;
+    koordinatGps = { lat: lat2, lon: lon2 };
+    const R = 6371;
+    const dLat = (lat2 - lat1) * Math.PI / 180;
+    const dLon = (lon2 - lon1) * Math.PI / 180;
+    const a = Math.sin(dLat/2)**2 + Math.cos(lat1*Math.PI/180)*Math.cos(lat2*Math.PI/180)*Math.sin(dLon/2)**2;
     const km = R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
-    const jastip = layananAktif.includes('Jastip') ? 3000 : 0;
-    tarifEstimasi = (km <= 2 ? 5000 : Math.ceil(km) * 2500) + jastip;
-    document.getElementById('vTarif').innerHTML = `Rp ${tarifEstimasi.toLocaleString('id-ID')} <small style="font-size:.78rem;font-weight:600">(Jarak ± ${km.toFixed(1)} km)</small>`;
-    document.getElementById('vJarakInfo').textContent = `Titik GPS terdeteksi (${km.toFixed(1)} km dari pusat Rengasdengklok).`;
+    jarakKmAktif = Math.max(1, km);
+    document.getElementById('vJarakInfo').textContent =
+      `GPS aktif (± ${km.toFixed(1)} km dari pusat Rengasdengklok). Link peta akan ikut terkirim ke admin.`;
+    hitungUlangTarif();
   }, ()=>{
-    tarifEstimasi = 7000;
-    document.getElementById('vTarif').innerHTML = 'Rp 7.000 <small style="font-size:.78rem;font-weight:600">(Tarif Standar Dalam Kota)</small>';
-    document.getElementById('vJarakInfo').textContent = 'Izin GPS tidak aktif — menggunakan tarif standar area Rengasdengklok.';
+    jarakKmAktif = parseFloat(document.getElementById('oJarakManual').value) || 2;
+    koordinatGps = null;
+    document.getElementById('vJarakInfo').textContent =
+      'Izin GPS tidak aktif — menggunakan pilihan jarak manual agar tarif tetap sesuai standar (mulai Rp 5.000).';
+    hitungUlangTarif();
   });
+}
+
+function buatIdOrder(){
+  const d = new Date();
+  const hh = String(d.getHours()).padStart(2,'0');
+  const mm = String(d.getMinutes()).padStart(2,'0');
+  const acak = Math.floor(100 + Math.random()*900);
+  return { id: `DGO-${hh}${mm}-${acak}`, jam: `${hh}:${mm} WIB` };
 }
 
 function bukaWa(teks){
@@ -234,26 +362,67 @@ function bukaWa(teks){
 }
 
 function kirimOrderGo(){
-  const nama = document.getElementById('oNama').value || '-';
+  const nama = document.getElementById('oNama').value.trim();
+  const wa = document.getElementById('oWa').value.trim();
   const desa = document.getElementById('oDesa').value;
-  const jemput = document.getElementById('oJemput').value || '-';
-  const tujuan = document.getElementById('oTujuan').value || '-';
-  const cat = document.getElementById('oCatatan').value || '-';
-  const teks = `Halo Admin Dispatch DENGKLOKGO, ada order baru:\n\n• Layanan: ${layananAktif}\n• Pemesan: ${nama}\n• Wilayah: ${desa}\n• Titik Jemput: ${jemput}\n• Tujuan: ${tujuan}\n• Catatan/Titipan: ${cat}\n• Estimasi Ongkir: Rp ${tarifEstimasi.toLocaleString('id-ID')}\n\nMohon segera diteruskan ke Grup Driver DengklokGo!`;
+  const jemput = document.getElementById('oJemput').value.trim();
+  const tujuan = document.getElementById('oTujuan').value.trim();
+  const cat = document.getElementById('oCatatan').value.trim() || '-';
+
+  if (!nama || !wa || !jemput || !tujuan) {
+    alert('Mohon lengkapi field wajib bertanda (*): Nama, Nomor WA, Titik Jemput, dan Alamat Tujuan.');
+    return;
+  }
+
+  const order = buatIdOrder();
+  const linkGps = koordinatGps
+    ? `\n• Share Lok GPS: https://maps.google.com/?q=${koordinatGps.lat.toFixed(6)},${koordinatGps.lon.toFixed(6)}`
+    : '';
+  const barisJastip = layananAktif.includes('Jastip')
+    ? `\n• Jasa Titip (Jastip): ${formatRp(biayaJastip)}\n• Estimasi Talangan Belanja: ${formatRp(talanganBelanja)}\n• Perkiraan Total Bayar ke Driver: ${formatRp(tarifEstimasi + talanganBelanja)}`
+    : '';
+
+  const teks =
+    `Halo Admin Dispatch DENGKLOKGO, ada order baru:\n` +
+    `ID Order: *${order.id}* (${order.jam})\n\n` +
+    `• Layanan: ${layananAktif}\n` +
+    `• Pemesan: ${nama}\n` +
+    `• No WA Pemesan: ${wa}\n` +
+    `• Wilayah: ${desa}\n` +
+    `• Titik Jemput: ${jemput}\n` +
+    `• Tujuan: ${tujuan}\n` +
+    `• Catatan/Titipan: ${cat}\n` +
+    `• Estimasi Ongkir Jarak (± ${jarakKmAktif.toFixed(1).replace('.0','')} km): ${formatRp(ongkirJarak)}` +
+    barisJastip +
+    linkGps +
+    `\n\nMohon segera dikonfirmasi & diteruskan ke Grup Driver DengklokGo!`;
   bukaWa(teks);
 }
 
 function daftarDriverWA(){
-  const nama = document.getElementById('drNama').value || '-';
-  const wa = document.getElementById('drWa').value || '-';
-  const desa = document.getElementById('drDesa').value || '-';
-  const motor = document.getElementById('drMotor').value || '-';
-  const teks = `Halo Admin DENGKLOKGO, saya ingin mendaftar jadi Mitra Driver Lokal:\n• Nama: ${nama}\n• No WA: ${wa}\n• Domisili: ${desa}\n• Motor & Nopol: ${motor}\n\n(Berikut saya lampirkan foto KTP, SIM C, dan STNK aktif)`;
+  const nama = document.getElementById('drNama').value.trim();
+  const wa = document.getElementById('drWa').value.trim();
+  const desa = document.getElementById('drDesa').value.trim();
+  const motor = document.getElementById('drMotor').value.trim();
+  if (!nama || !wa || !desa || !motor) {
+    alert('Mohon lengkapi semua data pendaftaran driver terlebih dahulu.');
+    return;
+  }
+  const teks =
+    `Halo Admin DENGKLOKGO, saya ingin mendaftar jadi Mitra Driver Lokal:\n` +
+    `• Nama: ${nama}\n` +
+    `• No WA: ${wa}\n` +
+    `• Domisili / Pangkalan: ${desa}\n` +
+    `• Motor & Nopol: ${motor}\n\n` +
+    `(Saya siap mengikuti verifikasi privat KTP, SIM C, dan STNK aktif di basecamp DengklokGo)`;
   bukaWa(teks);
 }
 
 function bukaModal(id){ document.getElementById(id).classList.add('open'); }
 function tutupModal(id){ document.getElementById(id).classList.remove('open'); }
+
+// Inisialisasi tampilan awal
+hitungUlangTarif();
 </script>
 </body>
 </html>
