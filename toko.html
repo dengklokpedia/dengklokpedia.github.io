@@ -61,7 +61,7 @@
 
 <div class="top-bar">
   <div class="top-in">
-        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+    <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
       <a href="index.html" style="background:#fff;padding:5px 12px;border-radius:10px;display:flex;align-items:center;box-shadow:0 2px 6px rgba(0,0,0,.12)">
         <img src="logo-dengklokpedia.png" alt="Logo Dengklokpedia" style="height:40px;object-fit:contain;display:block">
       </a>
@@ -93,8 +93,7 @@
       <div class="stat-item">&#128230; Produk Aktif: <b id="sJml">0</b></div>
       <div class="stat-item">&#128205; Lokasi Desa: <b id="sDesa">Rengasdengklok</b></div>
       <div class="stat-item">&#9889; Performa Chat: <b>99% Cepat</b></div>
-     <div class="stat-item">&#11088; Penilaian Warga: <b id="sRating">4.9 / 5.0</b> <button onclick="bukaModalRating()" style="margin-left:6px;background:#fef3c7;border:1px solid #f59e0b;color:#92400e;font-size:.72rem;font-weight:800;padding:2px 8px;border-radius:6px;cursor:pointer">+ Nilai</button></div>
-
+      <div class="stat-item">&#11088; Penilaian Warga: <b id="sRating">4.9 / 5.0</b> <button onclick="bukaModalRating()" style="margin-left:6px;background:#fef3c7;border:1px solid #f59e0b;color:#92400e;font-size:.72rem;font-weight:800;padding:2px 8px;border-radius:6px;cursor:pointer">+ Nilai</button></div>
     </div>
   </div>
 </section>
@@ -126,37 +125,37 @@
 
   <h2 style="font-size:1.05rem;font-weight:900;color:#0f172a;margin-bottom:14px">&#127978; ETALASE PRODUK &amp; JASA TOKO INI</h2>
   <div class="grid" id="gridToko"></div>
-</main>   <div style="background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:16px;margin-top:24px">
+
+  <div style="background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:16px;margin-top:24px">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
       <h3 style="font-size:1rem;font-weight:900;color:#0f172a">&#11088; ULASAN &amp; PENILAIAN WARGA</h3>
       <button onclick="bukaModalRating()" style="background:#047857;color:#fff;border:none;padding:7px 12px;border-radius:8px;font-size:.78rem;font-weight:800;cursor:pointer">+ Tulis Ulasan</button>
     </div>
     <div id="listUlasan" style="display:grid;gap:10px;font-size:.84rem"></div>
   </div>
-
-  <div id="modalRating" style="display:none;position:fixed;inset:0;z-index:120;background:rgba(15,23,42,.65);align-items:center;justify-content:center;padding:16px">
-    <div style="background:#fff;border-radius:14px;max-width:420px;width:100%;padding:20px">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
-        <h3 style="font-weight:900">Beri Penilaian Toko</h3>
-        <button onclick="document.getElementById('modalRating').style.display='none'" style="border:none;background:#f1f5f9;width:28px;height:28px;border-radius:6px;font-weight:900;cursor:pointer">&#10005;</button>
-      </div>
-      <label style="font-size:.8rem;font-weight:700">Pilih Bintang</label>
-      <select id="rBintang" style="width:100%;padding:8px;border:1.5px solid #cbd5e1;border-radius:8px;margin:4px 0 10px;font-weight:700">
-        <option value="5">&#11088;&#11088;&#11088;&#11088;&#11088; (5 - Sangat Memuaskan)</option>
-        <option value="4">&#11088;&#11088;&#11088;&#11088; (4 - Bagus &amp; Ramah)</option>
-        <option value="3">&#11088;&#11088;&#11088; (3 - Cukup Baik)</option>
-        <option value="2">&#11088;&#11088; (2 - Kurang)</option>
-        <option value="1">&#11088; (1 - Mengecewakan)</option>
-      </select>
-      <label style="font-size:.8rem;font-weight:700">Nama Anda</label>
-      <input id="rNama" placeholder="Contoh: Teh Nisa - Amansari" style="width:100%;padding:8px;border:1.5px solid #cbd5e1;border-radius:8px;margin:4px 0 10px">
-      <label style="font-size:.8rem;font-weight:700">Ulasan Singkat</label>
-      <textarea id="rKomen" rows="2" placeholder="Ceritakan pengalaman belanja/order Anda..." style="width:100%;padding:8px;border:1.5px solid #cbd5e1;border-radius:8px;margin:4px 0 12px"></textarea>
-      <button onclick="simpanRating()" style="width:100%;padding:11px;border:none;border-radius:8px;background:#f59e0b;color:#0f172a;font-weight:900;cursor:pointer">Kirim Penilaian &amp; Ulasan</button>
-    </div>
-  </div>
 </main>
 
+<div id="modalRating" style="display:none;position:fixed;inset:0;z-index:120;background:rgba(15,23,42,.65);align-items:center;justify-content:center;padding:16px">
+  <div style="background:#fff;border-radius:14px;max-width:420px;width:100%;padding:20px">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+      <h3 style="font-weight:900">Beri Penilaian Toko</h3>
+      <button onclick="document.getElementById('modalRating').style.display='none'" style="border:none;background:#f1f5f9;width:28px;height:28px;border-radius:6px;font-weight:900;cursor:pointer">&#10005;</button>
+    </div>
+    <label style="font-size:.8rem;font-weight:700">Pilih Bintang</label>
+    <select id="rBintang" style="width:100%;padding:8px;border:1.5px solid #cbd5e1;border-radius:8px;margin:4px 0 10px;font-weight:700">
+      <option value="5">&#11088;&#11088;&#11088;&#11088;&#11088; (5 - Sangat Memuaskan)</option>
+      <option value="4">&#11088;&#11088;&#11088;&#11088; (4 - Bagus &amp; Ramah)</option>
+      <option value="3">&#11088;&#11088;&#11088; (3 - Cukup Baik)</option>
+      <option value="2">&#11088;&#11088; (2 - Kurang)</option>
+      <option value="1">&#11088; (1 - Mengecewakan)</option>
+    </select>
+    <label style="font-size:.8rem;font-weight:700">Nama Anda</label>
+    <input id="rNama" placeholder="Contoh: Teh Nisa - Amansari" style="width:100%;padding:8px;border:1.5px solid #cbd5e1;border-radius:8px;margin:4px 0 10px">
+    <label style="font-size:.8rem;font-weight:700">Ulasan Singkat</label>
+    <textarea id="rKomen" rows="2" placeholder="Ceritakan pengalaman belanja/order Anda..." style="width:100%;padding:8px;border:1.5px solid #cbd5e1;border-radius:8px;margin:4px 0 12px"></textarea>
+    <button onclick="simpanRating()" style="width:100%;padding:11px;border:none;border-radius:8px;background:#f59e0b;color:#0f172a;font-weight:900;cursor:pointer">Kirim Penilaian &amp; Ulasan</button>
+  </div>
+</div>
 
 <footer style="background:#0f172a;color:#cbd5e1;text-align:center;padding:20px 16px;font-size:.8rem;margin-top:32px">
   Halaman Toko Resmi di Ekosistem <b style="color:#fde68a">DENGKLOKPEDIA</b> &bull; Pusat Bantuan WA: <b>0858-8891-5557</b>
@@ -164,9 +163,9 @@
 
 <script>
 const ADMIN_WA = '6285888915557';
-const PRODUK = [
-  {id:1, mall:'DengklokMall', nama:'Nasi Goreng Seafood Spesial Chef Karna', toko:'Kafe & Resto Kedai BossQu', desa:'Rengasdengklok Selatan', kat:'KULINER', harga:25000, wa:'6281383392599', link:'https://github.io', foto:'', warna:'linear-gradient(135deg,#78350f,#ea580c)'},
-  {id:2, mall:'DengklokMall', nama:'Udang & Cumi Saus Padang BossQu', toko:'Kafe & Resto Kedai BossQu', desa:'Rengasdengklok Selatan', kat:'KULINER', harga:30000, wa:'6281383392599', link:'https://github.io', foto:'', warna:'linear-gradient(135deg,#991b1b,#f59e0b)'},
+const DEFAULT_PRODUK = [
+  {id:1, mall:'DengklokMall', nama:'Nasi Goreng Seafood Spesial Chef Karna', toko:'Kafe & Resto Kedai BossQu', desa:'Rengasdengklok Selatan', kat:'KULINER', harga:25000, wa:'6281383392599', link:'https://dengklokpedia.github.io/', foto:'', warna:'linear-gradient(135deg,#78350f,#ea580c)'},
+  {id:2, mall:'DengklokMall', nama:'Udang & Cumi Saus Padang BossQu', toko:'Kafe & Resto Kedai BossQu', desa:'Rengasdengklok Selatan', kat:'KULINER', harga:30000, wa:'6281383392599', link:'https://dengklokpedia.github.io/', foto:'', warna:'linear-gradient(135deg,#991b1b,#f59e0b)'},
   {id:3, mall:'Terlaris', nama:'Seblak Ceker Mercon & Tulang Rangu Kuah Pedas', toko:'Kedai Seblak Teh Rina Tamsis', desa:'Rengasdengklok Selatan', kat:'KULINER', harga:15000, wa:ADMIN_WA, link:'', foto:'', warna:'linear-gradient(135deg,#991b1b,#ef4444)'},
   {id:4, mall:'Terlaris', nama:'Ayam Geprek Sambal Matah + Es Teh Jumbo', toko:'Geprek Juara Proklamasi', desa:'Amansari', kat:'KULINER', harga:18000, wa:ADMIN_WA, link:'', foto:'', warna:'linear-gradient(135deg,#b45309,#f59e0b)'},
   {id:5, mall:'Pilih Lokal', nama:'Bakso Urat Tetelan & Mie Ayam Ceker', toko:'Mie Ayam & Bakso Mas Budi', desa:'Kertasari', kat:'KULINER', harga:16000, wa:ADMIN_WA, link:'', foto:'', warna:'linear-gradient(135deg,#7c2d12,#ea580c)'},
@@ -184,10 +183,10 @@ const PRODUK = [
   {id:17, mall:'Stok Segar', nama:'Telur Ayam Negeri 1 Kg & Gula Pasir Kemasan', toko:'Warung Sembako Berkah Kemiri', desa:'Kalangsuria', kat:'SEMBAKO', harga:46000, wa:ADMIN_WA, link:'', foto:'', warna:'linear-gradient(135deg,#166534,#4ade80)'},
   {id:18, mall:'Koleksi Baru', nama:'Gamis Syari & Hijab Voal Premium Kekinian', toko:'Butik Muslimah Tamsis', desa:'Rengasdengklok Selatan', kat:'FASHION', harga:115000, wa:ADMIN_WA, link:'', foto:'', warna:'linear-gradient(135deg,#881337,#f43f5e)'},
   {id:19, mall:'Pilih Lokal', nama:'Kemeja Flanel Pria & Kaos Distro Cotton Combed', toko:'Dengklok Clothing Store', desa:'Karyasari', kat:'FASHION', harga:75000, wa:ADMIN_WA, link:'', foto:'', warna:'linear-gradient(135deg,#9d174d,#ec4899)'},
-  {id:20, mall:'Antar Jemput', nama:'Cuci Komplit Setrika Wangi Express (Per Kg)', toko:'Mitra Laundry Express Dengklok', desa:'Rengasdengklok Utara', kat:'JASA', harga:7000, wa:ADMIN_WA, link:'https://github.io', foto:'', warna:'linear-gradient(135deg,#1e3a8a,#0284c7)'},
-  {id:21, mall:'Bergaransi', nama:'Servis HP, Ganti LCD & Software Bisa Ditunggu', toko:'Mitra Konter & Servis Proklamasi', desa:'Amansari', kat:'JASA', harga:50000, wa:ADMIN_WA, link:'https://github.io', foto:'', warna:'linear-gradient(135deg,#0f172a,#059669)'},
+  {id:20, mall:'Antar Jemput', nama:'Cuci Komplit Setrika Wangi Express (Per Kg)', toko:'Mitra Laundry Express Dengklok', desa:'Rengasdengklok Utara', kat:'JASA', harga:7000, wa:ADMIN_WA, link:'https://dengklokpedia.github.io/', foto:'', warna:'linear-gradient(135deg,#1e3a8a,#0284c7)'},
+  {id:21, mall:'Bergaransi', nama:'Servis HP, Ganti LCD & Software Bisa Ditunggu', toko:'Mitra Konter & Servis Proklamasi', desa:'Amansari', kat:'JASA', harga:50000, wa:ADMIN_WA, link:'https://dengklokpedia.github.io/', foto:'', warna:'linear-gradient(135deg,#0f172a,#059669)'},
   {id:22, mall:'Panggilan', nama:'Cuci AC Rumah & Isi Freon Dingin Maksimal', toko:'Teknik Pendingin Karawang Utara', desa:'Jayakerta / Kutawaluya / Sekitar', kat:'JASA', harga:75000, wa:ADMIN_WA, link:'', foto:'', warna:'linear-gradient(135deg,#0369a1,#38bdf8)'},
-  {id:23, mall:'Official', nama:'Jasa Pembuatan Web Menu QR & Kasir UMKM', toko:'Mitra Digital UMKM Dengklok', desa:'Karyasari', kat:'DIGITAL', harga:150000, wa:ADMIN_WA, link:'https://github.io', foto:'', warna:'linear-gradient(135deg,#0f172a,#1d4ed8)'},
+  {id:23, mall:'Official', nama:'Jasa Pembuatan Web Menu QR & Kasir UMKM', toko:'Mitra Digital UMKM Dengklok', desa:'Karyasari', kat:'DIGITAL', harga:150000, wa:ADMIN_WA, link:'https://dengklokpedia.github.io/', foto:'', warna:'linear-gradient(135deg,#0f172a,#1d4ed8)'},
   {id:24, mall:'Official', nama:'Cetak Kartu QR Meja & Spanduk Promosi Toko', toko:'Percetakan Cepat Proklamasi', desa:'Amansari', kat:'DIGITAL', harga:35000, wa:ADMIN_WA, link:'', foto:'', warna:'linear-gradient(135deg,#1e1b4b,#4f46e5)'}
 ];
 
@@ -206,7 +205,7 @@ document.getElementById('sJml').textContent = produkToko.length + ' Produk';
 document.getElementById('sDesa').textContent = infoUtama.desa;
 
 const btnVip = document.getElementById('btnWebVip');
-btnVip.href = infoUtama.link || 'https://github.io';
+btnVip.href = infoUtama.link || 'https://dengklokpedia.github.io/';
 btnVip.textContent = infoUtama.link ? '🌐 Buka Web Khusus Toko →' : '🌐 Mau Punya Web Toko Sendiri? →';
 btnVip.style.display = 'inline-block';
 
@@ -286,8 +285,6 @@ function simpanRating(){
   document.getElementById('modalRating').style.display = 'none';
   bukaWaToko(`Halo Admin DENGKLOKPEDIA, ada ulasan baru untuk *${infoUtama.toko}*:\n• Penilai: ${nama}\n• Rating: ${bintang}/5 Bintang\n• Ulasan: "${komen}"`);
 }
-
 </script>
 </body>
 </html>
-
