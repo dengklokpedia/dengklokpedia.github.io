@@ -318,13 +318,6 @@
       <button onclick="eksporKodeProduk()" style="flex:1;padding:9px 12px;border:1.5px solid #047857;border-radius:8px;background:#ecfdf5;color:#047857;font-weight:800;cursor:pointer;font-size:.82rem">&#128203; Salin Data Permanen</button>
       <button onclick="resetDefaultProduk()" style="padding:9px 12px;border:1.5px solid #fca5a5;border-radius:8px;background:#fef2f2;color:#b91c1c;font-weight:800;cursor:pointer;font-size:.82rem">&#8634; Reset Default</button>
     </div>
-    <div style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;padding:10px;margin-bottom:12px">
-      <label style="font-size:.78rem;font-weight:700;color:#0f172a">URL Webhook Google Apps Script (/exec)</label>
-      <div style="display:flex;gap:6px;margin-top:4px">
-        <input id="aWebhookUrl" class="inp" style="margin:0;flex:1" placeholder="https://script.google.com/macros/s/.../exec">
-        <button onclick="simpanWebhookAdmin()" style="padding:8px 12px;border:none;border-radius:8px;background:#0f172a;color:#fff;font-weight:700;cursor:pointer;white-space:nowrap">Simpan URL</button>
-      </div>
-    </div>
     <div id="listAdminProduk" style="max-height:220px;overflow-y:auto;border-top:1px solid #e2e8f0;padding-top:8px;font-size:.8rem"></div>
   </div>
 </div>
@@ -351,31 +344,6 @@
 
 <script>
 const ADMIN_WA = '6285888915557';
-
-// === WEBHOOK REKAP TRANSAKSI TERPUSAT (TAB: Orders) ===
-const DEFAULT_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbx1BaPY2RGKe6urGbQiym1jnzU2lrqzatCqN8FfDVc-YWe5asVvaElfbDH3NVezKkUM/exec";
-const STORAGE_WEBHOOK_KEY = "dengklokpedia_webhook_url_v1";
-
-function getWebhookUrl() {
-  const saved = (localStorage.getItem(STORAGE_WEBHOOK_KEY) || "").trim();
-  return saved || DEFAULT_WEBHOOK_URL;
-}
-
-async function kirimWebhookOrder(payload) {
-  const url = getWebhookUrl();
-  if (!url) return;
-  try {
-    await fetch(url, {
-      method: "POST",
-      mode: "no-cors",
-      headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify(payload)
-    });
-  } catch (err) {
-    console.warn("Webhook order gagal:", err);
-  }
-}
-
 const PRODUK = [
   {id:1, mall:'DengklokMall', nama:'Nasi Goreng Seafood Spesial Chef Karna', toko:'Kafe & Resto Kedai BossQu', desa:'Rengasdengklok Selatan', kat:'KULINER', harga:25000, jamBuka:'10:00', jamTutup:'22:00', wa:'6281383392599', link:'https://dengklokpedia.github.io/', foto:'', warna:'linear-gradient(135deg,#78350f,#ea580c)'},
   {id:2, mall:'DengklokMall', nama:'Udang & Cumi Saus Padang BossQu', toko:'Kafe & Resto Kedai BossQu', desa:'Rengasdengklok Selatan', kat:'KULINER', harga:30000, wa:'6281383392599', link:'https://dengklokpedia.github.io/', foto:'', warna:'linear-gradient(135deg,#991b1b,#f59e0b)'},
@@ -541,29 +509,7 @@ function checkoutWA(){
     ? 'Rp 0 (Ambil di Toko)'
     : `Rp ${ongkirGps.toLocaleString('id-ID')}`;
 
-  const kodeOrder = 'DKP-' + Date.now().toString().slice(-6);
-  const itemsRingkas = keranjang.map(x=>`${x.nama} (${x.qty}x)`).join(', ');
-  const totalTeks = document.getElementById('cTotal').textContent;
-
-  kirimWebhookOrder({
-    tipe: 'ORDER',
-    sumber: 'Dengklokpedia',
-    kode: kodeOrder,
-    waktu: new Date().toLocaleString('id-ID'),
-    status: 'Draft WA',
-    pemesan: nama,
-    waPembeli: '',
-    alamat: alamat,
-    catatan: kirim.includes('Kurir Toko') ? 'Kurir Toko / Mandiri' : '',
-    kirim: kirim,
-    bayar: bayar,
-    ongkir: ongkirText,
-    total: totalTeks,
-    targetWa: targetWa,
-    items: itemsRingkas
-  });
-
-  bukaWaUrl(targetWa, `Halo DENGKLOKPEDIA, ada pesanan baru (${kodeOrder}):\n\n${rincian}\n• Pengiriman: ${kirim}${catatanKirim}\n• Ongkir Estimasi: ${ongkirText}\n• Total: ${totalTeks}\n\nPemesan: ${nama}\nAlamat: ${alamat}\nMetode Bayar: ${bayar}\n\nMohon konfirmasi stok & harga sebelum pengiriman.`);
+  bukaWaUrl(targetWa, `Halo DENGKLOKPEDIA, ada pesanan baru:\n\n${rincian}\n• Pengiriman: ${kirim}${catatanKirim}\n• Ongkir Estimasi: ${ongkirText}\n• Total: ${document.getElementById('cTotal').textContent}\n\nPemesan: ${nama}\nAlamat: ${alamat}\nMetode Bayar: ${bayar}\n\nMohon konfirmasi stok & harga sebelum pengiriman.`);
 }
 function kirimDaftarLapak(){
   const usaha = document.getElementById('dUsaha').value || '-', wa = document.getElementById('dWa').value || '-';
@@ -574,7 +520,6 @@ function kirimDaftarLapak(){
 }
 function bukaAdmin(){
   if(prompt('Masukkan PIN Admin Dengklokpedia:') !== '1945'){ alert('PIN salah!'); return; }
-  document.getElementById('aWebhookUrl').value = getWebhookUrl();
   renderAdminList(); bukaModal('modalAdmin');
 }
 function renderAdminList(){
@@ -639,14 +584,6 @@ function eksporKodeProduk(){
   navigator.clipboard?.writeText('const PRODUK = ' + JSON.stringify(PRODUK, null, 2) + ';');
   alert('Kode data produk lengkap berhasil disalin! Tempelkan ke const PRODUK di index.html sebelum upload ke GitHub.');
 }
-
-function simpanWebhookAdmin(){
-  const val = (document.getElementById('aWebhookUrl').value || '').trim();
-  if(!val){ localStorage.removeItem(STORAGE_WEBHOOK_KEY); }
-  else { localStorage.setItem(STORAGE_WEBHOOK_KEY, val); }
-  alert('URL Webhook tersimpan untuk browser ini.');
-}
-
 function bukaModal(id){ document.getElementById(id).classList.add('open'); }
 function tutupModal(id){ document.getElementById(id).classList.remove('open'); }
 </script>

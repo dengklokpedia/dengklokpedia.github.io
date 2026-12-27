@@ -276,19 +276,27 @@ function getWebhookUrl() {
   return saved || DEFAULT_WEBHOOK_URL;
 }
 
+function kirimWebhookPayload(url, payload) {
+  const body = JSON.stringify(payload);
+  try {
+    fetch(url, {
+      method: "POST",
+      mode: "no-cors",
+      keepalive: true,
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body
+    }).catch(() => {});
+  } catch (err) {
+    if (navigator.sendBeacon) {
+      navigator.sendBeacon(url, new Blob([body], { type: "text/plain;charset=utf-8" }));
+    }
+  }
+}
+
 async function logDengklokGo(payload) {
   const url = getWebhookUrl();
   if (!url) return;
-  try {
-    await fetch(url, {
-      method: "POST",
-      mode: "no-cors",
-      headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify(payload)
-    });
-  } catch (err) {
-    console.warn("Log DengklokGo gagal:", err);
-  }
+  kirimWebhookPayload(url, payload);
 }
 
 let layananAktif = 'Ojek Antar Jemput Penumpang';
@@ -402,7 +410,7 @@ function bukaWa(teks){
   window.open(url, '_blank');
 }
 
-function kirimOrderGo(){
+async function kirimOrderGo(){
   const nama = document.getElementById('oNama').value.trim();
   const wa = document.getElementById('oWa').value.trim();
   const desa = document.getElementById('oDesa').value;
@@ -437,7 +445,7 @@ function kirimOrderGo(){
     barisJastip +
     linkGps +
     `\n\nMohon segera dikonfirmasi & diteruskan ke Grup Driver DengklokGo!`;
-  logDengklokGo({
+  await logDengklokGo({
     tipe: 'KURIR',
     sumber: 'DengklokGo',
     kode: order.id,
@@ -454,7 +462,7 @@ function kirimOrderGo(){
     catatan: cat + (koordinatGps ? ` | GPS: https://maps.google.com/?q=${koordinatGps.lat.toFixed(6)},${koordinatGps.lon.toFixed(6)}` : '')
   });
 
-  bukaWa(teks);
+  setTimeout(() => bukaWa(teks), 250);
 }
 
 function daftarDriverWA(){
