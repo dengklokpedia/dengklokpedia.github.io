@@ -157,37 +157,41 @@
   </div>
 </div>
 
-<footer style="background:#0f172a;color:#cbd5e1;text-align:center;padding:20px 16px;font-size:.8rem;margin-top:32px">
-  Halaman Toko Resmi di Ekosistem <b style="color:#fde68a">DENGKLOKPEDIA</b> &bull; Pusat Bantuan WA: <b>0858-8891-5557</b>
+<footer style="background:#0f172a;color:#cbd5e1;text-align:center;padding:20px 16px;font-size:.8rem;margin-top:32px;line-height:1.65">
+  Halaman Toko Resmi di Ekosistem <b style="color:#fde68a">DENGKLOKPEDIA</b> &bull; Pusat Bantuan WA: <b>0858-8891-5557</b><br>
+  <span style="display:inline-block;margin-top:6px;background:rgba(16,185,129,.14);border:1px solid rgba(16,185,129,.45);color:#6ee7b7;padding:4px 12px;border-radius:99px;font-size:.73rem;font-weight:700">&#9989; OSS RBA NIB: 0512260068393 (KBLI 47901 &mdash; Rengasdengklok, Karawang)</span><br>
+  <small style="color:#94a3b8">Dikelola oleh Garuda NusaOps Digital &bull; Desa Kalangsurya, Kec. Rengasdengklok, Kab. Karawang</small>
 </footer>
 
 <script>
-const ADMIN_WA = '6285888915557';
 const DEFAULT_PRODUK = [
-  {id:1, mall:'DengklokMall', nama:'Nasi Goreng Seafood Spesial Chef Karna', toko:'Kafe & Resto Kedai BossQu', desa:'Rengasdengklok Selatan', kat:'KULINER', harga:25000, wa:'6281383392599', link:'https://dengklokpedia.github.io/', foto:'', warna:'linear-gradient(135deg,#78350f,#ea580c)'},
+  {id:25, mall:'DengklokMall', nama:'Jasa Pembuatan Website Toko Mandiri & Katalog WA', toko:'Garuda NusaOps Digital', desa:'Karyasari', kat:'DIGITAL', harga:350000, jamBuka:'08:00', jamTutup:'21:00', wa:'6285888915557', link:'https://dengklokpedia.github.io/', foto:'garuda-nusaops/web-toko.png', warna:'linear-gradient(135deg,#065f46,#047857)'},
+  {id:26, mall:'DengklokMall', nama:'Sistem Kasir Digital & Buku Menu QR Meja Kafe', toko:'Garuda NusaOps Digital', desa:'Karyasari', kat:'DIGITAL', harga:500000, jamBuka:'08:00', jamTutup:'21:00', wa:'6285888915557', link:'https://dengklokpedia.github.io/', foto:'garuda-nusaops/kasir-qr.png', warna:'linear-gradient(135deg,#0f172a,#1e3a8a)'},
+  {id:27, mall:'DengklokMall', nama:'Sewa Slot Banner Utama & Mitra Toko Unggulan (30 Hari)', toko:'Garuda NusaOps Digital', desa:'Karyasari', kat:'DIGITAL', harga:150000, jamBuka:'08:00', jamTutup:'21:00', wa:'6285888915557', link:'https://dengklokpedia.github.io/', foto:'garuda-nusaops/slot-iklan.png', warna:'linear-gradient(135deg,#92400e,#d97706)'},
+  {id:1, mall:'DengklokMall', nama:'Nasi Goreng Seafood Spesial Chef Karna', toko:'Kafe & Resto Kedai BossQu', desa:'Rengasdengklok Selatan', kat:'KULINER', harga:25000, jamBuka:'10:00', jamTutup:'22:00', wa:'6281383392599', link:'https://dengklokpedia.github.io/', foto:'kedai-bossqu/nasgor.png', warna:'linear-gradient(135deg,#78350f,#ea580c)'},
   {id:2, mall:'DengklokMall', nama:'Udang & Cumi Saus Padang BossQu', toko:'Kafe & Resto Kedai BossQu', desa:'Rengasdengklok Selatan', kat:'KULINER', harga:30000, wa:'6281383392599', link:'https://dengklokpedia.github.io/', foto:'', warna:'linear-gradient(135deg,#991b1b,#f59e0b)'},
-  {id:3, mall:'Terlaris', nama:'Seblak Ceker Mercon & Tulang Rangu Kuah Pedas', toko:'Kedai Seblak Teh Rina Tamsis', desa:'Rengasdengklok Selatan', kat:'KULINER', harga:15000, wa:ADMIN_WA, link:'', foto:'', warna:'linear-gradient(135deg,#991b1b,#ef4444)'},
-  {id:4, mall:'Terlaris', nama:'Ayam Geprek Sambal Matah + Es Teh Jumbo', toko:'Geprek Juara Proklamasi', desa:'Amansari', kat:'KULINER', harga:18000, wa:ADMIN_WA, link:'', foto:'', warna:'linear-gradient(135deg,#b45309,#f59e0b)'},
-  {id:5, mall:'Pilih Lokal', nama:'Bakso Urat Tetelan & Mie Ayam Ceker', toko:'Mie Ayam & Bakso Mas Budi', desa:'Kertasari', kat:'KULINER', harga:16000, wa:ADMIN_WA, link:'', foto:'', warna:'linear-gradient(135deg,#7c2d12,#ea580c)'},
-  {id:6, mall:'Khas Dengklok', nama:'Bontot Asli Kalijaya (Goreng / Mentah 1 Pack)', toko:'Sentra Bontot Khas Kalijaya', desa:'Kalangsari', kat:'OLEHOLEH', harga:15000, wa:ADMIN_WA, link:'', foto:'', warna:'linear-gradient(135deg,#065f46,#10b981)'},
-  {id:7, mall:'Khas Dengklok', nama:'Serabi Hijau Aroma Pandan Kuah Kinca (Isi 5)', toko:'Serabi Hijau Proklamasi', desa:'Amansari', kat:'OLEHOLEH', harga:15000, wa:ADMIN_WA, link:'', foto:'', warna:'linear-gradient(135deg,#15803d,#84cc16)'},
-  {id:8, mall:'Khas Dengklok', nama:'Kerupuk Udang & Kue Semprong Renyah Kalijaya', toko:'Oleh-Oleh Ibu Hj. Siti', desa:'Kalangsari', kat:'OLEHOLEH', harga:20000, wa:ADMIN_WA, link:'', foto:'', warna:'linear-gradient(135deg,#047857,#34d399)'},
-  {id:9, mall:'100% ORI', nama:'Smart TV LED 32 Inch Digital & Bracket Dinding', toko:'Sinar Jaya Elektronik Rdk', desa:'Amansari', kat:'ELEKTRONIK', harga:1850000, wa:ADMIN_WA, link:'', foto:'', warna:'linear-gradient(135deg,#1e293b,#2563eb)'},
-  {id:10, mall:'Garansi Resmi', nama:'HP Android RAM 8/128GB Baru & Tukar Tambah', toko:'Dengklok Cellular & Gadget', desa:'Rengasdengklok Selatan', kat:'ELEKTRONIK', harga:1699000, wa:ADMIN_WA, link:'', foto:'', warna:'linear-gradient(135deg,#0f172a,#3b82f6)'},
-  {id:11, mall:'Hemat Listrik', nama:'Kipas Angin Berdiri 16 Inch & Magic Com 1.8L', toko:'Toko Listrik & Elektronik Utara', desa:'Rengasdengklok Utara', kat:'ELEKTRONIK', harga:265000, wa:ADMIN_WA, link:'', foto:'', warna:'linear-gradient(135deg,#1d4ed8,#06b6d4)'},
-  {id:12, mall:'Unit Siap Pakai', nama:'Motor Matic Bekas Berkualitas Surat Lengkap', toko:'Showroom Motor Proklamasi', desa:'Amansari', kat:'OTOMOTIF', harga:11500000, wa:ADMIN_WA, link:'', foto:'', warna:'linear-gradient(135deg,#7f1d1d,#dc2626)'},
-  {id:13, mall:'Servis Rutin', nama:'Paket Ganti Oli Matic + Servis Ringan & Cek Rem', toko:'Bengkel Motor Jaya Dukuhkarya', desa:'Dukuhkarya', kat:'OTOMOTIF', harga:65000, wa:ADMIN_WA, link:'', foto:'', warna:'linear-gradient(135deg,#991b1b,#f97316)'},
-  {id:14, mall:'Gratis Antar', nama:'Lemari Plastik 4 Susun Kunci & Anti Rayap', toko:'Toko Perabot Keluarga Dengklok', desa:'Kertasari', kat:'RITEL', harga:375000, wa:ADMIN_WA, link:'', foto:'', warna:'linear-gradient(135deg,#713f12,#d97706)'},
-  {id:15, mall:'Pilih Lokal', nama:'Kasur Busa Tebal 15cm & Bantal Guling Set', toko:'Mebel & Kasur Dewisari', desa:'Dewisari', kat:'RITEL', harga:450000, wa:ADMIN_WA, link:'', foto:'', warna:'linear-gradient(135deg,#92400e,#f59e0b)'},
-  {id:16, mall:'Hemat Harian', nama:'Paket Sembako Beras Karawang 5kg + Minyak 2L', toko:'Agen Sembako Pasar Proklamasi', desa:'Amansari', kat:'SEMBAKO', harga:98000, wa:ADMIN_WA, link:'', foto:'', warna:'linear-gradient(135deg,#14532d,#22c55e)'},
-  {id:17, mall:'Stok Segar', nama:'Telur Ayam Negeri 1 Kg & Gula Pasir Kemasan', toko:'Warung Sembako Berkah Kemiri', desa:'Kalangsuria', kat:'SEMBAKO', harga:46000, wa:ADMIN_WA, link:'', foto:'', warna:'linear-gradient(135deg,#166534,#4ade80)'},
-  {id:18, mall:'Koleksi Baru', nama:'Gamis Syari & Hijab Voal Premium Kekinian', toko:'Butik Muslimah Tamsis', desa:'Rengasdengklok Selatan', kat:'FASHION', harga:115000, wa:ADMIN_WA, link:'', foto:'', warna:'linear-gradient(135deg,#881337,#f43f5e)'},
-  {id:19, mall:'Pilih Lokal', nama:'Kemeja Flanel Pria & Kaos Distro Cotton Combed', toko:'Dengklok Clothing Store', desa:'Karyasari', kat:'FASHION', harga:75000, wa:ADMIN_WA, link:'', foto:'', warna:'linear-gradient(135deg,#9d174d,#ec4899)'},
-  {id:20, mall:'Antar Jemput', nama:'Cuci Komplit Setrika Wangi Express (Per Kg)', toko:'Mitra Laundry Express Dengklok', desa:'Rengasdengklok Utara', kat:'JASA', harga:7000, wa:ADMIN_WA, link:'https://dengklokpedia.github.io/', foto:'', warna:'linear-gradient(135deg,#1e3a8a,#0284c7)'},
-  {id:21, mall:'Bergaransi', nama:'Servis HP, Ganti LCD & Software Bisa Ditunggu', toko:'Mitra Konter & Servis Proklamasi', desa:'Amansari', kat:'JASA', harga:50000, wa:ADMIN_WA, link:'https://dengklokpedia.github.io/', foto:'', warna:'linear-gradient(135deg,#0f172a,#059669)'},
-  {id:22, mall:'Panggilan', nama:'Cuci AC Rumah & Isi Freon Dingin Maksimal', toko:'Teknik Pendingin Karawang Utara', desa:'Jayakerta / Kutawaluya / Sekitar', kat:'JASA', harga:75000, wa:ADMIN_WA, link:'', foto:'', warna:'linear-gradient(135deg,#0369a1,#38bdf8)'},
-  {id:23, mall:'Official', nama:'Jasa Pembuatan Web Menu QR & Kasir UMKM', toko:'Mitra Digital UMKM Dengklok', desa:'Karyasari', kat:'DIGITAL', harga:150000, wa:ADMIN_WA, link:'https://dengklokpedia.github.io/', foto:'', warna:'linear-gradient(135deg,#0f172a,#1d4ed8)'},
-  {id:24, mall:'Official', nama:'Cetak Kartu QR Meja & Spanduk Promosi Toko', toko:'Percetakan Cepat Proklamasi', desa:'Amansari', kat:'DIGITAL', harga:35000, wa:ADMIN_WA, link:'', foto:'', warna:'linear-gradient(135deg,#1e1b4b,#4f46e5)'}
+  {id:3, mall:'Terlaris', nama:'Seblak Ceker Mercon & Tulang Rangu Kuah Pedas', toko:'Kedai Seblak Teh Rina Tamsis', desa:'Rengasdengklok Selatan', kat:'KULINER', harga:15000, wa:'6285888915557', link:'', foto:'', warna:'linear-gradient(135deg,#991b1b,#ef4444)'},
+  {id:4, mall:'Terlaris', nama:'Ayam Geprek Sambal Matah + Es Teh Jumbo', toko:'Geprek Juara Proklamasi', desa:'Amansari', kat:'KULINER', harga:18000, wa:'6285888915557', link:'', foto:'', warna:'linear-gradient(135deg,#b45309,#f59e0b)'},
+  {id:5, mall:'Pilih Lokal', nama:'Bakso Urat Tetelan & Mie Ayam Ceker', toko:'Mie Ayam & Bakso Mas Budi', desa:'Kertasari', kat:'KULINER', harga:16000, wa:'6285888915557', link:'', foto:'', warna:'linear-gradient(135deg,#7c2d12,#ea580c)'},
+  {id:6, mall:'Khas Dengklok', nama:'Bontot Asli Kalijaya (Goreng / Mentah 1 Pack)', toko:'Sentra Bontot Khas Kalijaya', desa:'Kalangsari', kat:'OLEHOLEH', harga:15000, wa:'6285888915557', link:'', foto:'', warna:'linear-gradient(135deg,#065f46,#10b981)'},
+  {id:7, mall:'Khas Dengklok', nama:'Serabi Hijau Aroma Pandan Kuah Kinca (Isi 5)', toko:'Serabi Hijau Proklamasi', desa:'Amansari', kat:'OLEHOLEH', harga:15000, wa:'6285888915557', link:'', foto:'', warna:'linear-gradient(135deg,#15803d,#84cc16)'},
+  {id:8, mall:'Khas Dengklok', nama:'Kerupuk Udang & Kue Semprong Renyah Kalijaya', toko:'Oleh-Oleh Ibu Hj. Siti', desa:'Kalangsari', kat:'OLEHOLEH', harga:20000, wa:'6285888915557', link:'', foto:'', warna:'linear-gradient(135deg,#047857,#34d399)'},
+  {id:9, mall:'100% ORI', nama:'Smart TV LED 32 Inch Digital & Bracket Dinding', toko:'Sinar Jaya Elektronik Rdk', desa:'Amansari', kat:'ELEKTRONIK', harga:1850000, wa:'6285888915557', link:'', foto:'', warna:'linear-gradient(135deg,#1e293b,#2563eb)'},
+  {id:10, mall:'Garansi Resmi', nama:'HP Android RAM 8/128GB Baru & Tukar Tambah', toko:'Dengklok Cellular & Gadget', desa:'Rengasdengklok Selatan', kat:'ELEKTRONIK', harga:1699000, wa:'6285888915557', link:'', foto:'', warna:'linear-gradient(135deg,#0f172a,#3b82f6)'},
+  {id:11, mall:'Hemat Listrik', nama:'Kipas Angin Berdiri 16 Inch & Magic Com 1.8L', toko:'Toko Listrik & Elektronik Utara', desa:'Rengasdengklok Utara', kat:'ELEKTRONIK', harga:265000, wa:'6285888915557', link:'', foto:'', warna:'linear-gradient(135deg,#1d4ed8,#06b6d4)'},
+  {id:12, mall:'Unit Siap Pakai', nama:'Motor Matic Bekas Berkualitas Surat Lengkap', toko:'Showroom Motor Proklamasi', desa:'Amansari', kat:'OTOMOTIF', harga:11500000, wa:'6285888915557', link:'', foto:'', warna:'linear-gradient(135deg,#7f1d1d,#dc2626)'},
+  {id:13, mall:'Servis Rutin', nama:'Paket Ganti Oli Matic + Servis Ringan & Cek Rem', toko:'Bengkel Motor Jaya Dukuhkarya', desa:'Dukuhkarya', kat:'OTOMOTIF', harga:65000, wa:'6285888915557', link:'', foto:'', warna:'linear-gradient(135deg,#991b1b,#f97316)'},
+  {id:14, mall:'Gratis Antar', nama:'Lemari Plastik 4 Susun Kunci & Anti Rayap', toko:'Toko Perabot Keluarga Dengklok', desa:'Kertasari', kat:'RITEL', harga:375000, wa:'6285888915557', link:'', foto:'', warna:'linear-gradient(135deg,#713f12,#d97706)'},
+  {id:15, mall:'Pilih Lokal', nama:'Kasur Busa Tebal 15cm & Bantal Guling Set', toko:'Mebel & Kasur Dewisari', desa:'Dewisari', kat:'RITEL', harga:450000, wa:'6285888915557', link:'', foto:'', warna:'linear-gradient(135deg,#92400e,#f59e0b)'},
+  {id:16, mall:'Hemat Harian', nama:'Paket Sembako Beras Karawang 5kg + Minyak 2L', toko:'Agen Sembako Pasar Proklamasi', desa:'Amansari', kat:'SEMBAKO', harga:98000, wa:'6285888915557', link:'', foto:'', warna:'linear-gradient(135deg,#14532d,#22c55e)'},
+  {id:17, mall:'Stok Segar', nama:'Telur Ayam Negeri 1 Kg & Gula Pasir Kemasan', toko:'Warung Sembako Berkah Kemiri', desa:'Kalangsuria', kat:'SEMBAKO', harga:46000, wa:'6285888915557', link:'', foto:'', warna:'linear-gradient(135deg,#166534,#4ade80)'},
+  {id:18, mall:'Koleksi Baru', nama:'Gamis Syari & Hijab Voal Premium Kekinian', toko:'Butik Muslimah Tamsis', desa:'Rengasdengklok Selatan', kat:'FASHION', harga:115000, wa:'6285888915557', link:'', foto:'', warna:'linear-gradient(135deg,#881337,#f43f5e)'},
+  {id:19, mall:'Pilih Lokal', nama:'Kemeja Flanel Pria & Kaos Distro Cotton Combed', toko:'Dengklok Clothing Store', desa:'Karyasari', kat:'FASHION', harga:75000, wa:'6285888915557', link:'', foto:'', warna:'linear-gradient(135deg,#9d174d,#ec4899)'},
+  {id:20, mall:'Antar Jemput', nama:'Cuci Komplit Setrika Wangi Express (Per Kg)', toko:'Mitra Laundry Express Dengklok', desa:'Rengasdengklok Utara', kat:'JASA', harga:7000, wa:'6285888915557', link:'https://dengklokpedia.github.io/', foto:'', warna:'linear-gradient(135deg,#1e3a8a,#0284c7)'},
+  {id:21, mall:'Bergaransi', nama:'Servis HP, Ganti LCD & Software Bisa Ditunggu', toko:'Mitra Konter & Servis Proklamasi', desa:'Amansari', kat:'JASA', harga:50000, wa:'6285888915557', link:'https://dengklokpedia.github.io/', foto:'', warna:'linear-gradient(135deg,#0f172a,#059669)'},
+  {id:22, mall:'Panggilan', nama:'Cuci AC Rumah & Isi Freon Dingin Maksimal', toko:'Teknik Pendingin Karawang Utara', desa:'Jayakerta / Kutawaluya / Sekitar', kat:'JASA', harga:75000, wa:'6285888915557', link:'', foto:'', warna:'linear-gradient(135deg,#0369a1,#38bdf8)'},
+  {id:23, mall:'Official', nama:'Jasa Pembuatan Web Menu QR & Kasir UMKM', toko:'Mitra Digital UMKM Dengklok', desa:'Karyasari', kat:'DIGITAL', harga:150000, wa:'6285888915557', link:'https://dengklokpedia.github.io/', foto:'', warna:'linear-gradient(135deg,#0f172a,#1d4ed8)'},
+  {id:24, mall:'Official', nama:'Cetak Kartu QR Meja & Spanduk Promosi Toko', toko:'Percetakan Cepat Proklamasi', desa:'Amansari', kat:'DIGITAL', harga:35000, wa:'6285888915557', link:'', foto:'', warna:'linear-gradient(135deg,#1e1b4b,#4f46e5)'}
 ];
 
 const simpanDb = JSON.parse(localStorage.getItem('dengklokpedia_produk_v1') || 'null');
@@ -196,7 +200,7 @@ const SEMUA_PRODUK = (simpanDb && Array.isArray(simpanDb) && simpanDb.length) ? 
 const params = new URLSearchParams(window.location.search);
 const namaToko = params.get('toko') || SEMUA_PRODUK[0].toko;
 const produkToko = SEMUA_PRODUK.filter(p => p.toko.toLowerCase() === namaToko.toLowerCase());
-const infoUtama = produkToko[0] || {toko: namaToko, desa: 'Rengasdengklok', wa: ADMIN_WA, link: ''};
+const infoUtama = produkToko[0] || {toko: namaToko, desa: 'Rengasdengklok', wa: '6285888915557', link: ''};
 
 document.title = infoUtama.toko + ' — Toko Resmi Dengklokpedia';
 document.getElementById('sNama').textContent = infoUtama.toko;
@@ -246,7 +250,7 @@ function renderProdukToko(){
 renderProdukToko();
 
 function bukaWaToko(teks){
-  const url = Array.of('https://api','whatsapp','com/send?phone=' + (infoUtama.wa || ADMIN_WA) + '&text=').join('.') + encodeURIComponent(teks);
+  const url = Array.of('https://api','whatsapp','com/send?phone=' + (infoUtama.wa || '6285888915557') + '&text=').join('.') + encodeURIComponent(teks);
   window.open(url, '_blank');
 }
 function chatTokoWA(){
