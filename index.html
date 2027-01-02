@@ -393,7 +393,86 @@ const PRODUK = [
 const DEFAULT_PRODUK = PRODUK.map(x=>({...x}));
 const DB_KEY = 'dengklokpedia_produk_v1';
 const simpanDb = JSON.parse(localStorage.getItem(DB_KEY) || 'null');
-if(simpanDb && Array.isArray(simpanDb)){ PRODUK.length = 0; PRODUK.push(...simpanDb); }
+if(simpanDb && Array.isArray(simpanDb) && simpanDb.length){ PRODUK.length = 0; PRODUK.push(...simpanDb); }
+
+const API_URL = "https://script.google.com/macros/s/AKfycbwnxr07LrTe5oa66j3xD4zwQ-Od7vvJVtTXAgRCRb3dauMxWSkLOcsYvnHW1luMg3b3Lg/exec";
+
+function normalisasiKategoriApi(kat){
+  const raw = String(kat || '').trim().toUpperCase();
+  if(!raw) return 'SEMUA';
+  if(raw.includes('KULINER') || raw.includes('KAFE') || raw.includes('MAKAN')) return 'KULINER';
+  if(raw.includes('OLEH') || raw.includes('KHAS') || raw.includes('DENGKLOK')) return 'OLEHOLEH';
+  if(raw.includes('ELEKTRONIK') || raw.includes('HP') || raw.includes('GADGET')) return 'ELEKTRONIK';
+  if(raw.includes('OTOMOTIF') || raw.includes('MOTOR') || raw.includes('BENGKEL')) return 'OTOMOTIF';
+  if(raw.includes('RITEL') || raw.includes('PERABOT') || raw.includes('FURNITUR')) return 'RITEL';
+  if(raw.includes('SEMBAKO')) return 'SEMBAKO';
+  if(raw.includes('FASHION') || raw.includes('BAJU') || raw.includes('PAKAIAN')) return 'FASHION';
+  if(raw.includes('JASA') || raw.includes('LAUNDRY') || raw.includes('SERVIS')) return 'JASA';
+  if(raw.includes('DIGITAL') || raw.includes('KASIR')) return 'DIGITAL';
+  return raw;
+}
+
+function normalisasiItemApi(item, fallback){
+  const fb = fallback || {};
+  const hargaNum = Number(String(item.harga ?? fb.harga ?? 0).replace(/[^0-9]/g, '')) || 0;
+  const waClean = String(item.wa ?? fb.wa ?? '6285888915557').replace(/[^0-9]/g, '') || '6285888915557';
+  return {
+    id: item.id ?? fb.id ?? Date.now() + Math.random(),
+    mall: String(item.badge || fb.mall || 'Pilih Lokal'),
+    nama: String(item.nama || fb.nama || 'Produk Lokal'),
+    toko: String(item.toko || fb.toko || 'Mitra Dengklok'),
+    slug: String(item.slug || fb.slug || ''),
+    desa: String(item.lokasi || fb.desa || 'Rengasdengklok'),
+    lokasi: String(item.lokasi || fb.lokasi || 'Rengasdengklok'),
+    kat: normalisasiKategoriApi(item.kategori || fb.kat),
+    kategori: String(item.kategori || fb.kategori || fb.kat || 'UMUM'),
+    harga: hargaNum,
+    satuan: String(item.satuan || fb.satuan || ''),
+    deskripsi: String(item.deskripsi || fb.deskripsi || ''),
+    jamBuka: fb.jamBuka || '08:00',
+    jamTutup: fb.jamTutup || '21:00',
+    wa: waClean,
+    link: fb.link || '',
+    foto: String(item.foto ?? fb.foto ?? ''),
+    warna: fb.warna || 'linear-gradient(135deg,#065f46,#10b981)'
+  };
+}
+
+let sedangSyncApi = false;
+async function sinkronProdukDariAPI(){
+  if(sedangSyncApi) return;
+  sedangSyncApi = true;
+  try{
+    const res = await fetch(API_URL, {cache: 'no-store'});
+    if(!res.ok) return;
+    const data = await res.json();
+    if(!Array.isArray(data) || data.length === 0) return;
+
+    const mapLamaId = new Map(PRODUK.map(x => [String(x.id), x]));
+    const mapLamaNama = new Map(PRODUK.map(x => [String(x.nama).toLowerCase() + '|' + String(x.toko).toLowerCase(), x]));
+    const terformat = data.map(item => {
+      const fb = mapLamaId.get(String(item.id)) || mapLamaNama.get(String(item.nama || '').toLowerCase() + '|' + String(item.toko || '').toLowerCase()) || DEFAULT_PRODUK[0];
+      return normalisasiItemApi(item, fb);
+    });
+
+    PRODUK.length = 0;
+    PRODUK.push(...terformat);
+    try{ localStorage.setItem(DB_KEY, JSON.stringify(PRODUK)); }catch(e){}
+    renderProduk();
+    if(document.getElementById('modalAdmin')?.classList.contains('open')){
+      renderAdminList();
+    }
+  }catch(e){
+    // Offline atau gagal fetch: pertahankan data cadangan tanpa pesan error
+  }finally{
+    sedangSyncApi = false;
+  }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  renderProduk();
+  sinkronProdukDariAPI();
+});
 
 let katAktif = 'SEMUA', keranjang = [], ongkirGps = 0;
 

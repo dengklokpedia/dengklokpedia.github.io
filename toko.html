@@ -208,24 +208,108 @@ const DEFAULT_PRODUK = [
   {id:24, mall:'Official', nama:'Cetak Kartu QR Meja & Spanduk Promosi Toko', toko:'Percetakan Cepat Proklamasi', desa:'Amansari', kat:'DIGITAL', harga:35000, wa:'6285888915557', link:'', foto:'', warna:'linear-gradient(135deg,#1e1b4b,#4f46e5)'}
 ];
 
-const simpanDb = JSON.parse(localStorage.getItem('dengklokpedia_produk_v1') || 'null');
-const SEMUA_PRODUK = (simpanDb && Array.isArray(simpanDb) && simpanDb.length) ? simpanDb : DEFAULT_PRODUK;
+const DB_KEY = 'dengklokpedia_produk_v1';
+const simpanDb = JSON.parse(localStorage.getItem(DB_KEY) || 'null');
+let SEMUA_PRODUK = (simpanDb && Array.isArray(simpanDb) && simpanDb.length) ? simpanDb.slice() : DEFAULT_PRODUK.slice();
+
+const API_URL = "https://script.google.com/macros/s/AKfycbwnxr07LrTe5oa66j3xD4zwQ-Od7vvJVtTXAgRCRb3dauMxWSkLOcsYvnHW1luMg3b3Lg/exec";
+
+function normalisasiKategoriApi(kat){
+  const raw = String(kat || '').trim().toUpperCase();
+  if(!raw) return 'SEMUA';
+  if(raw.includes('KULINER') || raw.includes('KAFE') || raw.includes('MAKAN')) return 'KULINER';
+  if(raw.includes('OLEH') || raw.includes('KHAS') || raw.includes('DENGKLOK')) return 'OLEHOLEH';
+  if(raw.includes('ELEKTRONIK') || raw.includes('HP') || raw.includes('GADGET')) return 'ELEKTRONIK';
+  if(raw.includes('OTOMOTIF') || raw.includes('MOTOR') || raw.includes('BENGKEL')) return 'OTOMOTIF';
+  if(raw.includes('RITEL') || raw.includes('PERABOT') || raw.includes('FURNITUR')) return 'RITEL';
+  if(raw.includes('SEMBAKO')) return 'SEMBAKO';
+  if(raw.includes('FASHION') || raw.includes('BAJU') || raw.includes('PAKAIAN')) return 'FASHION';
+  if(raw.includes('JASA') || raw.includes('LAUNDRY') || raw.includes('SERVIS')) return 'JASA';
+  if(raw.includes('DIGITAL') || raw.includes('KASIR')) return 'DIGITAL';
+  return raw;
+}
+
+function normalisasiItemApi(item, fallback){
+  const fb = fallback || {};
+  const hargaNum = Number(String(item.harga ?? fb.harga ?? 0).replace(/[^0-9]/g, '')) || 0;
+  const waClean = String(item.wa ?? fb.wa ?? '6285888915557').replace(/[^0-9]/g, '') || '6285888915557';
+  return {
+    id: item.id ?? fb.id ?? Date.now() + Math.random(),
+    mall: String(item.badge || fb.mall || 'Pilih Lokal'),
+    nama: String(item.nama || fb.nama || 'Produk Lokal'),
+    toko: String(item.toko || fb.toko || 'Mitra Dengklok'),
+    slug: String(item.slug || fb.slug || ''),
+    desa: String(item.lokasi || fb.desa || 'Rengasdengklok'),
+    lokasi: String(item.lokasi || fb.lokasi || 'Rengasdengklok'),
+    kat: normalisasiKategoriApi(item.kategori || fb.kat),
+    kategori: String(item.kategori || fb.kategori || fb.kat || 'UMUM'),
+    harga: hargaNum,
+    satuan: String(item.satuan || fb.satuan || ''),
+    deskripsi: String(item.deskripsi || fb.deskripsi || ''),
+    jamBuka: fb.jamBuka || '08:00',
+    jamTutup: fb.jamTutup || '21:00',
+    wa: waClean,
+    link: fb.link || '',
+    foto: String(item.foto ?? fb.foto ?? ''),
+    warna: fb.warna || 'linear-gradient(135deg,#065f46,#10b981)'
+  };
+}
 
 const params = new URLSearchParams(window.location.search);
-const namaToko = params.get('toko') || SEMUA_PRODUK[0].toko;
-const produkToko = SEMUA_PRODUK.filter(p => p.toko.toLowerCase() === namaToko.toLowerCase());
-const infoUtama = produkToko[0] || {toko: namaToko, desa: 'Rengasdengklok', wa: '6285888915557', link: ''};
+const namaTokoParam = params.get('toko') || '';
+let namaToko = namaTokoParam || SEMUA_PRODUK[0].toko;
+let produkToko = [];
+let infoUtama = {toko: namaToko, desa: 'Rengasdengklok', wa: '6285888915557', link: ''};
+let ULASAN_KEY = 'ulasan_toko_' + namaToko;
+let daftarUlasan = [];
 
-document.title = infoUtama.toko + ' — Toko Resmi Dengklokpedia';
-document.getElementById('sNama').textContent = infoUtama.toko;
-document.getElementById('sAvatar').textContent = infoUtama.toko.charAt(0).toUpperCase();
-document.getElementById('sJml').textContent = produkToko.length + ' Produk';
-document.getElementById('sDesa').textContent = infoUtama.desa;
+function terapkanDataToko(daftar){
+  SEMUA_PRODUK = Array.isArray(daftar) && daftar.length ? daftar : DEFAULT_PRODUK.slice();
+  namaToko = namaTokoParam || SEMUA_PRODUK[0].toko;
+  produkToko = SEMUA_PRODUK.filter(p => String(p.toko || '').toLowerCase() === namaToko.toLowerCase());
+  infoUtama = produkToko[0] || {toko: namaToko, desa: 'Rengasdengklok', wa: '6285888915557', link: ''};
 
-const btnVip = document.getElementById('btnWebVip');
-btnVip.href = infoUtama.link || 'https://dengklokpedia.github.io/';
-btnVip.textContent = infoUtama.link ? '🌐 Buka Web Khusus Toko →' : '🌐 Mau Punya Web Toko Sendiri? →';
-btnVip.style.display = 'inline-block';
+  document.title = infoUtama.toko + ' — Toko Resmi Dengklokpedia';
+  document.getElementById('sNama').textContent = infoUtama.toko;
+  document.getElementById('sAvatar').textContent = (infoUtama.toko || 'D').charAt(0).toUpperCase();
+  document.getElementById('sJml').textContent = produkToko.length + ' Produk';
+  document.getElementById('sDesa').textContent = infoUtama.desa;
+
+  const btnVip = document.getElementById('btnWebVip');
+  btnVip.href = infoUtama.link || 'https://dengklokpedia.github.io/';
+  btnVip.textContent = infoUtama.link ? '🌐 Buka Web Khusus Toko →' : '🌐 Mau Punya Web Toko Sendiri? →';
+  btnVip.style.display = 'inline-block';
+
+  ULASAN_KEY = 'ulasan_toko_' + infoUtama.toko;
+  daftarUlasan = JSON.parse(localStorage.getItem(ULASAN_KEY) || 'null') || [
+    {nama:'Warga Rengasdengklok', bintang:5, komen:'Pelayanan ramah, harga sesuai warung, dan pengiriman cepat!'}
+  ];
+  renderProdukToko();
+  renderUlasan();
+}
+
+terapkanDataToko(SEMUA_PRODUK);
+
+async function sinkronTokoDariAPI(){
+  try{
+    const res = await fetch(API_URL, {cache: 'no-store'});
+    if(!res.ok) return;
+    const data = await res.json();
+    if(!Array.isArray(data) || data.length === 0) return;
+
+    const mapLamaId = new Map(SEMUA_PRODUK.map(x => [String(x.id), x]));
+    const mapLamaNama = new Map(SEMUA_PRODUK.map(x => [String(x.nama).toLowerCase() + '|' + String(x.toko).toLowerCase(), x]));
+    const terformat = data.map(item => {
+      const fb = mapLamaId.get(String(item.id)) || mapLamaNama.get(String(item.nama || '').toLowerCase() + '|' + String(item.toko || '').toLowerCase()) || DEFAULT_PRODUK[0];
+      return normalisasiItemApi(item, fb);
+    });
+
+    try{ localStorage.setItem(DB_KEY, JSON.stringify(terformat)); }catch(e){}
+    terapkanDataToko(terformat);
+  }catch(e){
+    // Offline atau gagal fetch: pertahankan data cadangan tanpa pesan error
+  }
+}
 
 let voucherAktif = '';
 function klaimVoucher(btn, namaV){
@@ -275,10 +359,6 @@ function pesanLangsung(namaProduk, harga){
   const vTeks = voucherAktif ? `\n• Voucher Diklaim: ${voucherAktif}` : '';
   bukaWaToko(`Halo *${infoUtama.toko}*, saya mau pesan dari Halaman Toko Dengklokpedia:\n\n• Produk: ${namaProduk}\n• Harga: Rp ${harga.toLocaleString('id-ID')}${vTeks}\n\nMohon info ketersediaan & pengirimannya ya!`);
 }
-const ULASAN_KEY = 'ulasan_toko_' + infoUtama.toko;
-let daftarUlasan = JSON.parse(localStorage.getItem(ULASAN_KEY) || 'null') || [
-  {nama:'Warga Rengasdengklok', bintang:5, komen:'Pelayanan ramah, harga sesuai warung, dan pengiriman cepat!'}
-];
 function renderUlasan(){
   const avg = (daftarUlasan.reduce((s,u)=>s+u.bintang,0) / daftarUlasan.length).toFixed(1);
   document.getElementById('sRating').textContent = `${avg} / 5.0 (${daftarUlasan.length})`;
@@ -292,7 +372,11 @@ function renderUlasan(){
     </div>
   `).join('');
 }
-renderUlasan();
+document.addEventListener('DOMContentLoaded', () => {
+  renderProdukToko();
+  renderUlasan();
+  sinkronTokoDariAPI();
+});
 function bukaModalRating(){ document.getElementById('modalRating').style.display = 'flex'; }
 function simpanRating(){
   const bintang = parseInt(document.getElementById('rBintang').value,10);
